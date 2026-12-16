@@ -252,20 +252,42 @@ VOIN.ctaScene = function (K, P, cta, kids) {
   var gl = null;
   if (!REDUCE) { try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch (e) {} }
 
-  /* no WebGL or reduced motion: a plain cream fade does the page change */
+
+  /* page changes: a focus pull. The page steps back a touch and softens into cream;
+     the next one resolves out of it and settles forward. Under half a second out,
+     a little longer in, and the header never leaves. */
+  var E_OUT = 'cubic-bezier(.4,0,.6,1)', E_IN = 'cubic-bezier(.16,1,.3,1)';
+  function parts() { return [document.getElementById('main'), document.querySelector('.ftr')].filter(Boolean); }
+  function pivot(el) { var r = el.getBoundingClientRect(); el.style.transformOrigin = '50% ' + (innerHeight / 2 - r.top).toFixed(0) + 'px'; }
+  function clearParts() { parts().forEach(function (el) { el.style.transition = ''; el.style.transform = ''; el.style.transformOrigin = ''; el.style.willChange = ''; }); }
+  function lensOut(done) {
+    if (REDUCE || !cover) { done && done(); return; }
+    if (document.querySelector('.mm.open')) cover.classList.add('over');
+    cover.style.transition = 'none'; cover.classList.remove('lens'); cover.style.backgroundColor = 'rgba(251,246,240,0)'; cover.style.visibility = 'visible';
+    parts().forEach(function (el) { pivot(el); el.style.willChange = 'transform'; el.style.transition = 'transform .48s ' + E_OUT; });
+    cover.offsetWidth;
+    cover.style.transition = 'background-color .34s ' + E_OUT + ' .1s, -webkit-backdrop-filter .4s ' + E_OUT + ', backdrop-filter .4s ' + E_OUT;
+    cover.classList.add('lens'); cover.style.backgroundColor = 'rgba(251,246,240,1)';
+    parts().forEach(function (el) { el.style.transform = 'scale(.962)'; });
+    setTimeout(function () { done && done(); }, 450);
+  }
+  function lensIn(after) {
+    html.classList.remove('is-entering');
+    if (!cover) { after && after(); return; }
+    if (REDUCE) { cover.style.visibility = 'hidden'; after && after(); return; }
+    cover.style.transition = 'none'; cover.style.visibility = 'visible'; cover.classList.add('lens'); cover.style.backgroundColor = 'rgba(251,246,240,1)';
+    parts().forEach(function (el) { pivot(el); el.style.willChange = 'transform'; el.style.transition = 'none'; el.style.transform = 'scale(1.035)'; });
+    cover.offsetWidth;
+    cover.style.transition = 'background-color .5s ' + E_OUT + ', -webkit-backdrop-filter .75s ' + E_IN + ' .08s, backdrop-filter .75s ' + E_IN + ' .08s';
+    cover.style.backgroundColor = 'rgba(251,246,240,0)'; cover.classList.remove('lens');
+    parts().forEach(function (el) { el.style.transition = 'transform 1s ' + E_IN; el.style.transform = 'scale(1)'; });
+    setTimeout(function () { cover.style.visibility = 'hidden'; cover.style.transition = ''; cover.style.backgroundColor = ''; clearParts(); after && after(); }, 1020);
+  }
+  function lensReset() { if (cover) { cover.style.visibility = 'hidden'; cover.style.transition = ''; cover.style.backgroundColor = ''; cover.classList.remove('lens', 'over'); } clearParts(); }
+
+  /* no WebGL or reduced motion: the same focus pull, without the edge glow */
   function plain() {
-    V.waveOut = function (done) {
-      if (REDUCE || !cover) { done && done(); return; }
-      cover.style.transition = 'opacity .35s linear'; cover.style.visibility = 'visible'; cover.style.opacity = 0;
-      cover.offsetWidth; cover.style.opacity = 1; setTimeout(function () { done && done(); }, 360);
-    };
-    V.waveIn = function () {
-      html.classList.remove('is-entering'); if (!cover) return;
-      if (REDUCE) { cover.style.visibility = 'hidden'; return; }
-      cover.style.visibility = 'visible'; cover.style.opacity = 1; cover.style.transition = 'opacity .5s linear';
-      cover.offsetWidth; cover.style.opacity = 0; setTimeout(function () { cover.style.visibility = 'hidden'; }, 520);
-    };
-    V.waveReset = function () { if (cover) { cover.style.visibility = 'hidden'; cover.style.opacity = ''; } };
+    V.waveOut = lensOut; V.waveIn = function () { lensIn(); }; V.waveReset = lensReset;
     V.glowTo = function () {};
   }
   if (!gl) { plain(); return; }
@@ -364,18 +386,9 @@ VOIN.ctaScene = function (K, P, cta, kids) {
   V.glowTo = function (v) { glowT = v; kick(); };
   V.fxPose = function (a, b, mode) { wash = null; W4[0] = a; W4[1] = b; W4[2] = mode; W4[3] = 1; draw(performance.now()); };   /* for checking a still frame of the wash */
   V.glowKick = function (e) { energy = Math.min(1, Math.max(energy, e)); };
-  V.waveOut = function (done) {
-    wash = { t0: performance.now(), dur: 1450, mode: 'out', done: done }; kick();
-  };
-  V.waveIn = function () {
-    /* the cream cover from the stylesheet holds the frame until this layer has drawn the same cream */
-    W4[0] = -.08; W4[1] = -.08; W4[2] = 1; W4[3] = 1; draw(performance.now());
-    requestAnimationFrame(function () {
-      html.classList.remove('is-entering'); if (cover) cover.style.visibility = 'hidden';
-      wash = { t0: performance.now(), dur: 1750, mode: 'in', done: function () { glowT = V.glowRest; } }; kick();
-    });
-  };
-  V.waveReset = function () { wash = null; W4[3] = 0; glowT = V.glowRest; if (cover) cover.style.visibility = 'hidden'; draw(performance.now()); kick(); };
+  V.waveOut = function (done) { glowT = 0; kick(); lensOut(done); };
+  V.waveIn = function () { lensIn(function () { glowT = V.glowRest; kick(); }); };
+  V.waveReset = function () { wash = null; W4[3] = 0; glowT = V.glowRest; lensReset(); draw(performance.now()); kick(); };
 
   /* it answers: scroll speed, the pointer, a press */
   V.glowRest = .62;
@@ -755,6 +768,40 @@ VOIN.ctaScene = function (K, P, cta, kids) {
   function rest() { go(cur, false); }
   links.forEach(function (a) { a.addEventListener('pointerenter', function () { go(a, false); }); a.addEventListener('focus', function () { go(a, false); }); });
   nav.addEventListener('pointerleave', rest); nav.addEventListener('focusout', function () { setTimeout(function () { if (!nav.contains(document.activeElement)) rest(); }, 0); });
+  links.forEach(function (a) { a.addEventListener('click', function () { cur = a; go(a, false); }); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { cur = nav.querySelector('a[aria-current="page"]'); go(cur, true); } });
   window.addEventListener('resize', function () { go(cur, true); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { go(cur, true); }); else go(cur, true);
+})();
+
+
+/* ═══ project pages: the big picture grows into place, the sentence lights up as it is read ═══ */
+(function () {
+  var pj = document.querySelector('.pj'); if (!pj) return;
+  var V = window.VOIN = window.VOIN || {};
+  var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = pj.querySelector('.shot-hero'), say = pj.querySelector('.pj-say'), words = [];
+  if (say) {
+    var txt = say.textContent.trim().split(/\s+/); say.setAttribute('aria-label', say.textContent.trim()); say.textContent = '';
+    txt.forEach(function (w, i) { var s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; say.appendChild(s); if (i < txt.length - 1) say.appendChild(document.createTextNode(' ')); words.push(s); });
+  }
+  if (REDUCE) return;
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  var raf = 0;
+  function draw() {
+    raf = 0; var vh = innerHeight;
+    if (hero) {
+      /* from a little small and low to full size, finished before it reaches the middle of the screen */
+      var r = hero.parentNode.getBoundingClientRect(), t = clamp((vh * 1.02 - r.top) / (vh * .62)), e = 1 - Math.pow(1 - t, 3);
+      hero.style.transform = 'scale(' + (.9 + .1 * e).toFixed(4) + ')';
+    }
+    if (say) {
+      var b = say.getBoundingClientRect(), p = clamp((vh * .86 - b.top) / (b.height + vh * .42)) * (words.length + 3);
+      for (var i = 0; i < words.length; i++) words[i].style.setProperty('--o', (.16 + .84 * clamp(p - i)).toFixed(3));
+    }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(draw); }
+  if (V.lenis) V.lenis.on('scroll', kick);
+  window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick);
+  draw();
 })();

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://voin.studio/</loc></url>
-  <url><loc>https://voin.studio/stuff.html</loc></url>
-  <url><loc>https://voin.studio/say-hi.html</loc></url>
+  <url><loc>https://www.voin.studio/</loc></url>
+  <url><loc>https://www.voin.studio/stuff.html</loc></url>
+  <url><loc>https://www.voin.studio/madison-and-park.html</loc></url>
+  <url><loc>https://www.voin.studio/greenwich-and-delancey.html</loc></url>
+  <url><loc>https://www.voin.studio/lox-new-york.html</loc></url>
+  <url><loc>https://www.voin.studio/rinne.html</loc></url>
+  <url><loc>https://www.voin.studio/voin-typeface.html</loc></url>
+  <url><loc>https://www.voin.studio/say-hi.html</loc></url>
 </urlset>
