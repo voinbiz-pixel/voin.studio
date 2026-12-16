@@ -1,3 +1,16 @@
+# v6
+
+- Intro: the name now grows from dots into letters next to the mark (the old evolving animation), instead of wiping in.
+- Edge glow sits under the menu, the menu blur, the card sheets and the page transition. It also stays on over the hero now, softer.
+- "What I make" cards hold about one and a half screens each before the next one arrives.
+- Hero portrait is larger on desktop and on phones.
+- "I make ___": three example slots per word (stuff, websites, brands, logos). To fill one, put an `<img>` inside its `<figure class="ex-s ...">` in index.html; the image covers the slot.
+- Icons: favicon.svg follows light and dark mode; favicon-light-32.png / favicon-dark-32.png for browsers that need PNG; Apple home screen icons at 180, 167, 152, 120; separate maskable icons for Android. apple-touch-icon-dark.png is included, but iOS only lets a site set one home screen icon.
+- Phone headline is measured again after the bold font loads, with a small safety margin, so the last letter no longer touches the edge.
+- Removed the small labels above project titles and inside the card sheets, and the line under "What I make."
+- Branding and Logos cards are tighter and larger on phones.
+- Say hi: a round spinning "Start a project" stamp and the email written large.
+
 # Voin.Studio v5
 
 Drop these files into the repo root, replacing what is there. Every HTML page, site.css and site.js changed.

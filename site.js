@@ -738,7 +738,7 @@ VOIN.ctaScene = function (K, P, cta, kids) {
   }
   function show() { veil.style.transition = 'none'; veil.style.opacity = 1; veil.style.visibility = 'visible'; }
   function hide() { cancelAnimationFrame(raf); veil.style.visibility = 'hidden'; veil.style.opacity = ''; veil.style.transition = ''; veil.style.clipPath = ''; vlogo.style.transform = ''; vrect.setAttribute('width', 0);
-    html.classList.remove('is-entering', 'is-intro'); }
+    html.classList.remove('is-entering', 'is-intro'); veil.classList.remove('evo'); }
   function land(after) {   /* the veil is now exactly the island: let go of it */
     veil.style.transition = 'opacity .18s linear'; veil.style.opacity = 0;
     setTimeout(function () { hide(); V.glowTo && V.glowTo(V.glowRest == null ? .62 : V.glowRest); after && after(); }, 190);
@@ -765,9 +765,11 @@ VOIN.ctaScene = function (K, P, cta, kids) {
     if (REDUCE) { hide(); onReveal && onReveal(); after && after(); return; }
     show(); put(full(), mid(0), 0);
     var m = mark(); if (m) m.play(.6);
-    setTimeout(function () { tween({ c: full(), g: mid(0), w: 0 }, { c: full(), g: mid(1), w: 1 }, 700, io3); }, 900);
+    /* the mark slides aside and the name grows out of dots beside it, then the finished name takes over */
+    setTimeout(function () { tween({ c: full(), g: mid(0), w: 0 }, { c: full(), g: mid(1), w: 0 }, 700, io3); veil.classList.add('evo'); }, 880);
+    setTimeout(function () { put(full(), mid(1), 1); veil.classList.remove('evo'); }, 880 + 1556 + 60);
     setTimeout(function () { onReveal && onReveal();
-      tween({ c: full(), g: mid(1), w: 1 }, { c: pill(), g: home(), w: 1 }, 820, io, function () { land(after); }); }, 1950);
+      tween({ c: full(), g: mid(1), w: 1 }, { c: pill(), g: home(), w: 1 }, 820, io, function () { land(after); }); }, 880 + 1556 + 320);
   };
   V.waveReset = function () { hide(); V.glowTo && V.glowTo(V.glowRest == null ? .62 : V.glowRest); };
 })();
