@@ -1,3 +1,14 @@
+# v7
+
+- Hero idle: a 13 second idle clip (hero-idle.mp4) loops through the dots whenever the hero is on screen. It has a slight sway and four quick blinks at uneven gaps (about 2.7, 4.6, 1.5 and 2.9 seconds). On top of it, four longer moments (hero-loop.mp4, hero-act-2/3/4.mp4) take turns at uneven gaps of 4 to 26 seconds, never the same one twice in a row. Each clip is fetched only shortly before it plays. hero-rest.jpg is the frame shown before any video has loaded. To add another moment, drop the file in and add its name to the `acts` list in index.html.
+
+- Fixed: opening the menu or a card sheet made pinned sections (the cards) vanish. The page was getting `overflow: hidden` while paused, which un-pins every sticky section. The same fix stops sideways overflow on phones.
+- Cards: Logos now lands fully on the stack. Scrolling on, the three cards are dealt off the screen (right, left, up) and "Stuff I made." with its list comes in from underneath them.
+- "I make ___": the word now changes in place with a soft blur instead of rolling up into "I make", and the page settles on each word (stuff, websites, brands, logos).
+- Say hi: a solid "Start a project" capsule and a glass capsule for the email.
+- Menu: drops down first, then widens; closing does the reverse. Corner radii and insets are now concentric (26px outer, 18px inner, 8px gap), and the links line up with the logo.
+- Phones: the hero no longer re-measures while it is scaled back or when the browser toolbar moves, which is what left the white letters out of place after scrolling back up. The Websites card shows one centred phone.
+
 # v6
 
 - Intro: the name now grows from dots into letters next to the mark (the old evolving animation), instead of wiping in.

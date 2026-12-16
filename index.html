@@ -24,8 +24,8 @@
 <link rel="manifest" href="site.webmanifest?v=6">
 <script>if(location.protocol!=='file:')[400,600].forEach(function(w){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='pjs-'+w+'.woff2';document.head.appendChild(l)})</script>
 <script>document.documentElement.classList.add('js','is-booting');try{var _n=performance.getEntriesByType('navigation')[0];if(_n&&(_n.type==='reload'||_n.type==='back_forward'))document.documentElement.classList.add('is-again')}catch(e){}try{if(sessionStorage.getItem('voin:wave')==='1'){document.documentElement.classList.add('is-entering');sessionStorage.removeItem('voin:wave')}}catch(e){}var _h=document.documentElement.classList;if(!_h.contains('is-again')&&!_h.contains('is-entering')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)_h.add('is-intro');</script>
-<link rel="preload" href="site.css?v=6" as="style">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="preload" href="site.css?v=7" as="style">
+<link rel="stylesheet" href="site.css?v=7">
 <style>/* ═══ home v5 ═══ hero, mission, what I make, stuff I made, say hi */
 html.js .hero-bg { opacity: 0; }
 :root { --pad: clamp(16px, 2.2vw, 32px); --disp: -.055em; }
@@ -60,9 +60,11 @@ html.js .hero-bg { opacity: 0; }
 .mis-hi { font: 500 clamp(18px, 1.7vw, 26px)/1.2 var(--f-sans); letter-spacing: -.018em; margin-bottom: clamp(10px, 1.4vw, 22px); }
 .mis-h { display: flex; flex-wrap: wrap; column-gap: .22em; margin: -.1em 0 -.1em -.04em; font: 600 clamp(58px, min(11.4vw, 21vh), 230px)/1.3 var(--f-sans); letter-spacing: -.06em; }
 .mis-i { white-space: nowrap; }
-.roll { display: block; height: 1.3em; overflow: hidden; padding-right: .08em; }
-.roll-in { display: block; transition: transform .85s cubic-bezier(.62,0,.12,1); }
-.roll-in span { display: block; height: 1.3em; white-space: nowrap; }
+/* the word changes in place: one melts out, the next comes into focus. Nothing slides into "I make". */
+.swap { display: grid; padding-right: .08em; }
+.swap span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; filter: blur(.16em); transform: scale(.965); transform-origin: 0 60%; transition: opacity .3s linear, filter .45s linear, transform .6s var(--ease); }
+.swap span.on { opacity: 1; filter: none; transform: none; transition: opacity .45s linear .16s, filter .6s var(--ease) .16s, transform .9s var(--ease) .16s; }
+@media (prefers-reduced-motion: reduce) { .swap span { display: none; } .swap span.on { display: block; } }
 .mis-say { max-width: 27ch; margin: 0; justify-self: end; font: 400 clamp(23px, 2.7vw, 44px)/1.2 var(--f-sans); letter-spacing: -.03em; text-wrap: pretty; }
 .mis-say .w { opacity: var(--o, 1); transition: opacity .3s linear; }
 .mis-low { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 4vw, 72px); margin-top: clamp(22px, 3vw, 48px); padding-right: 4vw; }
@@ -82,16 +84,23 @@ html.js .hero-bg { opacity: 0; }
 .ex-logo svg { width: 38%; max-height: 46%; opacity: .9; }
 @media (max-width: 899px) { .mis-low { grid-template-columns: 1fr; padding-right: 0; } .mis-say { justify-self: start; } }
 @media (prefers-reduced-motion: no-preference) {
-  html.js .mis { height: 420vh; padding-top: 0; padding-bottom: 0; }
+  html.js .mis { height: calc(100vh + 210vh); padding-top: 0; padding-bottom: 0; }
   html.js .mis-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
 }
 
 /* ── 3. what I make: three cards that stack, each opens ── */
 .show { position: relative; padding-top: clamp(40px, 6vw, 96px); }
 .show-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-bottom: clamp(28px, 3.6vw, 56px); }
-.sv-stack { --sv-top: calc(76px + var(--sat)); padding: 0 var(--pad) calc(clamp(40px, 6vw, 96px) + 30vh); }
-.sv { --n: 0; --hold: 62vh; position: sticky; top: calc(var(--sv-top) + var(--n) * 14px); height: calc(100vh - var(--sv-top) - 28px - var(--pad)); height: calc(100svh - var(--sv-top) - 28px - var(--pad)); min-height: 480px; margin-bottom: var(--hold); }
-.sv:last-child { margin-bottom: 0; }
+.sv-stack { --sv-top: calc(76px + var(--sat)); padding: 0 var(--pad); }
+.sv { --n: 0; --hold: 62vh; position: relative; z-index: 1; height: calc(100vh - var(--sv-top) - 28px - var(--pad)); height: calc(100svh - var(--sv-top) - 28px - var(--pad)); min-height: 480px; margin-bottom: 26px; }
+/* with motion on: the cards pin and stack, then the last one pulls the work list in underneath itself.
+   Scrolling on, the three cards are dealt off the screen and the list is what was under them. */
+.sv-stack.deal .sv { position: sticky; top: calc(var(--sv-top) + var(--n) * 14px); margin-bottom: var(--hold); }
+.sv-stack.deal .sv-logo { margin-bottom: var(--pull, 0px); }
+.sv-stack.deal .wk { position: sticky; top: 0; z-index: 0; min-height: 100vh; min-height: 100svh; padding-top: calc(var(--sv-top) + clamp(28px, 5vh, 64px)); }
+.sv-stack .wk { margin-inline: calc(var(--pad) * -1); }
+.sv-stack.deal .sv-tail { height: 150vh; }
+.sv-stack.deal .wk-head, .sv-stack.deal .wk-row { will-change: transform, opacity; }
 .sv-in { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: var(--r-panel); overflow: hidden; background: var(--bg); color: var(--fg); cursor: pointer; transform-origin: 50% 0; will-change: transform; }
 .sv-web { --bg: var(--ink); --fg: var(--cream); --btn: var(--cream); --btn-fg: var(--ink); --hair: rgba(251,246,240,.2); }
 .sv-brand { --bg: var(--bloom); --fg: var(--ink); --btn: var(--ink); --btn-fg: var(--cream); --hair: rgba(30,26,29,.22); }
@@ -165,6 +174,7 @@ html.js .hero-bg { opacity: 0; }
 
 /* the sheet a card opens into */
 .sheet-scrim { z-index: 140; }
+.sheet-scroll { overscroll-behavior: contain; }
 .sheet { position: fixed; z-index: 141; left: 0; top: 0; overflow: hidden; border-radius: var(--r-panel); background: var(--bg); color: var(--fg); visibility: hidden;
   transition: left .7s var(--glide), top .7s var(--glide), width .7s var(--glide), height .7s var(--glide), border-radius .7s var(--glide); }
 .sheet.t-web { --bg: var(--ink); --fg: var(--cream); --btn: var(--cream); --btn-fg: var(--ink); --hair: rgba(251,246,240,.2); --chip: rgba(251,246,240,.1); }
@@ -200,7 +210,7 @@ html.has-cur .sheet a:hover { opacity: 1 !important; }
 .sheet a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 /* ── 4. stuff I made ── */
-.wk { padding: clamp(80px, 11vw, 180px) 0 0; }
+.wk { padding: clamp(80px, 11vw, 180px) 0 0; background: var(--cream); }
 .wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(26px, 3.4vw, 52px); }
 .wk-all { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 24px; box-shadow: inset 0 0 0 1.5px rgba(30,26,29,.3); text-decoration: none; font: 500 15px/1 var(--f-sans); transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
 @media (hover: hover) { .wk-all:hover { background: var(--ink); color: var(--cream); box-shadow: inset 0 0 0 1.5px var(--ink); } }
@@ -227,44 +237,40 @@ html.has-cur .wk a:hover { opacity: 1 !important; }
 .end-h { font: 600 clamp(88px, min(21vw, 38vh), 400px)/1.16 var(--f-sans); letter-spacing: -.07em; margin-top: -.14em; }
 .end-sub { margin-top: clamp(4px, .6vw, 10px); font: 400 clamp(20px, 2vw, 30px)/1.25 var(--f-sans); letter-spacing: -.022em; }
 .end-row { display: flex; align-items: center; justify-content: center; gap: 22px clamp(22px, 3vw, 44px); flex-wrap: wrap; margin-top: clamp(26px, 3vw, 44px); }
-/* a round stamp with the words running around it, and the address written large */
-.go { --s: clamp(150px, 13.5vw, 200px); position: relative; display: grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%; background: var(--ink); color: var(--cream); flex: none;
-  box-shadow: 0 18px 40px rgba(30,26,29,.22); transition: scale .5s var(--spring, var(--ease)); -webkit-tap-highlight-color: transparent; }
-.go-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: go-spin 18s linear infinite; }
-.go-ring text { fill: currentColor; font: 600 17.5px var(--f-sans); letter-spacing: .01em; }
-.go-dot { display: grid; place-items: center; width: 40%; height: 40%; border-radius: 50%; background: var(--cream); color: var(--ink); transition: transform .6s var(--spring, var(--ease)); }
-.go-dot svg { width: 44%; height: 44%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-45deg); transition: transform .6s var(--spring, var(--ease)); }
-@keyframes go-spin { to { transform: rotate(360deg); } }
-@media (hover: hover) { .go:hover { scale: 1.06; } .go:hover .go-dot { transform: scale(1.16); } .go:hover .go-dot svg { transform: rotate(0deg); } .go:hover .go-ring { animation-duration: 7s; } }
-.go:active { scale: .95; }
-.go:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-@media (prefers-reduced-motion: reduce) { .go-ring { animation: none; } }
-.mail { display: grid; gap: 6px; justify-items: start; text-align: left; color: var(--ink); text-decoration: none; }
-.mail-k { font: 400 clamp(15px, 1.2vw, 18px)/1.2 var(--f-sans); letter-spacing: -.01em; opacity: .72; }
-.mail-a { font: 600 clamp(25px, 3.1vw, 48px)/1.1 var(--f-sans); letter-spacing: -.045em; padding-bottom: .08em;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; transition: background-size .6s var(--ease); }
-@media (hover: hover) { .mail:hover .mail-a { background-size: 0 2px; background-position: 100% 100%; } }
+/* two capsules, the way a system sheet would offer them: one solid, one glass */
+.cta { display: inline-flex; align-items: center; gap: 16px; height: 64px; padding: 0 30px; border-radius: 32px; background: var(--ink); color: var(--cream); text-decoration: none; white-space: nowrap;
+  font: 500 clamp(17px, 1.3vw, 19px)/1 var(--f-sans); letter-spacing: -.012em; box-shadow: 0 14px 34px rgba(30,26,29,.2); transition: scale .45s var(--ease), box-shadow .45s var(--ease); -webkit-tap-highlight-color: transparent; }
+.cta:has(i) { padding-right: 10px; }
+.cta i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--cream); color: var(--ink); transition: transform .55s var(--ease); }
+.cta i svg { width: 42%; height: 42%; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.cta-glass { background: rgba(251,246,240,.46); color: var(--ink); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), inset 0 1px 0 rgba(255,255,255,.7), 0 12px 30px rgba(30,26,29,.08); }
+@media (hover: hover) { .cta:hover { scale: 1.035; } .cta:hover i { transform: translate3d(3px, 0, 0); } .cta-glass:hover { background: rgba(251,246,240,.62); } }
+.cta:active { scale: .97; }
+.cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 html.has-cur .end a:hover { opacity: 1 !important; }
 .ftr { position: relative; z-index: 2; }
 
 @media (max-width: 760px), (max-aspect-ratio: 82/100) {
   .hero-meta { top: auto; bottom: calc(18px + var(--sab)); font-size: 15px; color: var(--cream); text-shadow: 0 0 12px rgba(30,26,29,.6); }
   .hl-pair { display: block; width: fit-content; } .hl-pair .hl { display: inline-block; }
-  .mis-h { flex-direction: column; } .roll { margin-top: -.3em; }
+  .mis-h { flex-direction: column; } .swap { margin-top: -.3em; }
   .sv { height: auto; min-height: 0; }
   .sv-in { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: calc(100svh - var(--sv-top) - 28px - var(--pad)); min-height: 520px; }
   .sv-txt { padding: 24px 22px 6px; gap: 14px; }
   .sv-t { font-size: clamp(46px, 14.5vw, 72px); }
   .sv-lead { font-size: 17.5px; max-width: 28ch; }
   .sv-more { height: 50px; margin-top: 14px; }
-  .bw { left: 9%; top: 9%; font-size: 6.6px; } .ph { left: 4%; width: 31%; }
+
   .sv { --hold: 46vh; }
   /* the brand tiles huddle: bigger, overlapping, centred in the space */
   .bk-card { left: 4%; top: 21%; width: 76%; } .bk-type { right: 4%; top: 5%; width: 40%; } .bk-sw { right: 4%; bottom: 13%; width: 84%; } .bk-icon { left: 7%; bottom: 31%; width: 29%; }
   .bk-type b { font-size: clamp(48px, 15vw, 80px); } .bk-card p { font-size: 12px; } .bk-sw i { font-size: 8.5px; }
   .lg-mark { width: 78%; height: auto; max-width: none; max-height: 62%; margin-top: -16%; } .lg-sizes { bottom: 18px; }
   .ex { height: clamp(96px, 16svh, 150px); } .mis-low { gap: 20px; margin-top: 14px; }
-  .mail { justify-items: center; text-align: center; }
+  .cta { height: 60px; } .sv-stack.deal .sv-tail { height: 120vh; }
+  /* websites on a phone: one phone, centred, big enough to read */
+  .sv-web .bw { display: none; } .sv-web .ph { left: 50%; margin-left: -29%; width: 58%; bottom: auto; top: 5%; }
   .sh-grid { grid-template-columns: 1fr; } .sh-t { max-width: 11ch; }
   .wk-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; } .wk-t { grid-column: 1; grid-row: 2; text-align: left; } .wk-a { grid-column: 2; grid-row: 1 / span 2; }
   .mis-say { max-width: 22ch; }
@@ -299,7 +305,7 @@ html.has-cur .end a:hover { opacity: 1 !important; }
 <div class="page">
   <section class="mis" aria-labelledby="mis-h"><div class="mis-pin">
     <p class="mis-hi">Hi, I&#x27;m NinjaVoin.</p>
-    <h2 class="mis-h" id="mis-h" aria-label="I make stuff: websites, brands and logos."><span class="mis-i" aria-hidden="true">I make</span><span class="roll" aria-hidden="true"><span class="roll-in"><span>stuff.</span><span>websites.</span><span>brands.</span><span>logos.</span><span>stuff.</span></span></span></h2>
+    <h2 class="mis-h" id="mis-h" aria-label="I make stuff: websites, brands and logos."><span class="mis-i" aria-hidden="true">I make</span><span class="swap" aria-hidden="true"><span class="on">stuff.</span><span>websites.</span><span>brands.</span><span>logos.</span></span></h2>
     <div class="mis-low"><div class="ex" aria-hidden="true">
       <!-- Example slots. Each word has three. To fill one, put an image inside its figure:
            <figure class="ex-s ex-web" ...><img src="your-file.jpg" alt=""></figure>  The image covers the slot. -->
@@ -339,21 +345,19 @@ html.has-cur .end a:hover { opacity: 1 !important; }
       <div class="sv-txt"><div><h3 class="sv-t">Logos</h3></div><div><p class="sv-lead">Marks drawn from scratch on a grid, and made to hold up at any size.</p><button class="sv-more" type="button" aria-haspopup="dialog" aria-controls="sheet" data-sheet="logo">Read more<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></i></button></div></div>
       <div class="sv-vis" aria-hidden="true"><div class="lg"><svg class="lg-mark" viewBox="-130 -118 260 236" fill="currentColor"><g class="lg-outer"><circle r="126"/><line x1="-150" y1="0" x2="150" y2="0"/><line x1="0" y1="-136" x2="0" y2="136"/></g><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g><g class="lg-guides"><line x1="-90.4" y1="0" x2="-45.6" y2="79.2"/><circle cx="-90.4" cy="0" r="30.4"/><circle cx="-45.6" cy="79.2" r="30.4"/><line x1="-45.8" y1="-79.4" x2="0" y2="0"/><circle cx="-45.8" cy="-79.4" r="30.4"/><circle cx="0" cy="0" r="30.4"/><line x1="91.4" y1="0" x2="45.6" y2="79.1"/><circle cx="91.4" cy="0" r="30.4"/><circle cx="45.6" cy="79.1" r="30.4"/><circle cx="45.6" cy="-79.2" r="30.4"/></g><g class="lg-pts"><circle cx="-90.4" cy="0" r="2.2"/><circle cx="-45.8" cy="-79.4" r="2.2"/><circle cx="91.4" cy="0" r="2.2"/><circle cx="-45.6" cy="79.2" r="2.2"/><circle cx="0" cy="0" r="2.2"/><circle cx="45.6" cy="79.1" r="2.2"/><circle cx="45.6" cy="-79.2" r="2.2"/></g></svg><div class="lg-sizes"><span><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor" width="64"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg>64 px</span><span><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor" width="32"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg>32 px</span><span><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor" width="16"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg>16 px</span></div></div></div>
     </div></article>
+    <section class="wk" aria-labelledby="wk-h">
+    <div class="wk-head wrap"><h2 class="sec-h" id="wk-h">Stuff I made.</h2><a class="wk-all" href="stuff.html">See all of it</a></div>
+    <div class="wk-list"><a class="wk-row" href="madison-and-park.html"><span class="wk-n">Madison and Park</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="greenwich-and-delancey.html"><span class="wk-n">Greenwich and Delancey</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="lox-new-york.html"><span class="wk-n">LOX New York</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="rinne.html"><span class="wk-n">Rinne</span><span class="wk-t">Logo, branding, website</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="voin-typeface.html"><span class="wk-n">Voin typeface</span><span class="wk-t">Type design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </section>
+    <div class="sv-tail" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="wk" aria-labelledby="wk-h">
-    <div class="wk-head wrap"><h2 class="sec-h rv" id="wk-h">Stuff I made.</h2><a class="wk-all rv" style="--d:120ms" href="stuff.html">See all of it</a></div>
-    <div class="wk-list"><a class="wk-row" href="madison-and-park.html"><span class="wk-n">Madison and Park</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="greenwich-and-delancey.html"><span class="wk-n">Greenwich and Delancey</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="lox-new-york.html"><span class="wk-n">LOX New York</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="rinne.html"><span class="wk-n">Rinne</span><span class="wk-t">Logo, branding, website</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="voin-typeface.html"><span class="wk-n">Voin typeface</span><span class="wk-t">Type design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
-  </section>
 
   <section class="end" aria-labelledby="end-h"><div class="end-in"><canvas class="end-liquid" id="liquid-end" aria-hidden="true"></canvas>
     <h2 class="end-h rv" id="end-h">Say hi.</h2>
     <p class="end-sub rv" style="--d:100ms">Bring an idea, or don&#x27;t.</p>
-    <div class="end-row rv" style="--d:200ms">
-      <a class="go" href="say-hi.html" aria-label="Start a project"><svg class="go-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="go-c" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs><text><textPath href="#go-c" textLength="470" lengthAdjust="spacing">Start a project &#x2022; Start a project &#x2022; Start a project &#x2022;</textPath></text></svg><span class="go-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="mail" href="mailto:nikita@voin.studio" data-nowave><span class="mail-k">or write to</span><span class="mail-a">nikita@voin.studio</span></a>
-    </div>
+    <div class="end-row rv" style="--d:200ms"><a class="cta" href="say-hi.html">Start a project<i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="cta cta-glass" href="mailto:nikita@voin.studio" data-nowave>nikita@voin.studio</a></div>
   </div></section>
 </div>
 </main>
@@ -400,17 +404,18 @@ html.has-cur .end a:hover { opacity: 1 !important; }
   </div>
 </footer>
 <script src="lenis.min.js"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 <script>/* the portrait as dots on a hexagonal lattice, the same grid the Voin letters sit on.
    Every other row shifts half a step and every dot lands on a whole device pixel, so the
    spacing is even at any screen density. The dots draw in from the face and hold still.
-   Every so often the short clip plays once through the same dots (a blink, a breath, a
-   glance to camera and back) and settles on the frame it started from.
+   An idle clip loops through the dots the whole time: a slight sway and a quick blink every few
+   seconds, at uneven gaps. Now and then a longer moment plays once (a glance, a turn of the head)
+   and settles back into the idle.
    The headline runs underneath: wherever a dot lands on a letter it turns cream, so the
    words read straight through the portrait and the portrait reads straight through the words. */
 function HeroDots(cv, stillSrc, clipSrc, o2) {
   o2 = o2 || {};
-  var ctx = cv.getContext('2d'), img = new Image(), vid = null, REV = null, ACT = null, atlas = null, aw = 0, ah = 0;
+  var ctx = cv.getContext('2d'), img = new Image(), REV = null, ACT = null, atlas = null, aw = 0, ah = 0;
   var CUR = null, LV = null, snap = true, settleUntil = 0, mask = null, tintA = 0, tintT = 0, active = true;
   var cols = 0, rows = 0, PX = 8, PY = 7, N = 24, dpr = 1, F = null, G = null, oc = null, o = null, LUT = new Float32Array(511);
   var t0 = 0, speed = 1, delay = 0, want = false, raf = 0, ready = false, seen = true, playing = false, nextAt = 0, clipOk = true;
@@ -462,7 +467,7 @@ function HeroDots(cv, stillSrc, clipSrc, o2) {
   function paint(now, src) {
     if (!G) return false;
     var t = (now - t0 - delay) / (speed || 1), revealing = speed > 0 && t < 1700;
-    var k = playing ? .5 : .28, d = sample(src), W2 = oc.width, tick = Math.floor(now / 90), hx = PX >> 1, hy = PY >> 1, i, x, y, v, lv, rv, j;
+    var k = playing ? .5 : .3, d = sample(src), W2 = oc.width, tick = Math.floor(now / 90), hx = PX >> 1, hy = PY >> 1, i, x, y, v, lv, rv, j;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     for (var n = 0; n < ACT.length; n++) { i = ACT[n]; y = (i / cols) | 0; x = i - y * cols; var odd = y & 1;
       rv = revealing ? t - REV[i] : 1e9; if (rv < 0) continue;
@@ -483,67 +488,100 @@ function HeroDots(cv, stillSrc, clipSrc, o2) {
     if (!revealing) snap = false;
     return revealing || tintA !== tintT;
   }
-  function rest() { return vid && !playing && vid.readyState >= 2 && !vid.seeking ? vid : img; }
-  function still(now) { raf = 0; var r = paint(now, rest()); if (r || now < settleUntil) raf = requestAnimationFrame(still); }
+  /* what the dots are showing right now: a one-off clip, the quiet idle loop, or the still photo */
+  function source() {
+    if (playing && act && act.readyState >= 2) return act;
+    if (idleOn && idle && idle.readyState >= 2) return idle;
+    return img;
+  }
+  function rest() { return source(); }
+  function still(now) { raf = 0; var r = paint(now, source()); if (r || now < settleUntil) raf = requestAnimationFrame(still); }
   function settle(ms) { settleUntil = performance.now() + ms; if (!raf) raf = requestAnimationFrame(still); }
 
-  /* the clip: a muted, inline video the page never shows; its frames go through the dots */
+  /* Muted, inline videos the page never shows; their frames go through the dots.
+     One is the idle: barely moving, looping for as long as you are looking at the hero.
+     The others are moments (a blink, a glance, a turn of the head). One plays every so often,
+     never the same one twice in a row, and each is only downloaded shortly before its turn. */
   function visible() { return active && seen && !document.hidden; }
-  function makeClip() {
-    if (vid || REDUCE || !clipSrc) return;
-    vid = document.createElement('video');
-    vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
-    vid.setAttribute('aria-hidden', 'true'); vid.tabIndex = -1;
-    vid.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1';
-    vid.src = clipSrc; document.body.appendChild(vid);
-    vid.addEventListener('ended', function () { stopClip(); });
-    vid.addEventListener('seeked', function () { if (!playing) settle(700); });
-    vid.addEventListener('loadeddata', function () { if (!playing) settle(700); });
-    vid.addEventListener('error', function () { clipOk = false; stopClip(); });
+  function video(src, loop) {
+    var v = document.createElement('video');
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = !!loop; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disableRemotePlayback = true;
+    v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1';
+    if (src) v.src = src; document.body.appendChild(v); return v;
   }
-  function onFrame() {
-    if (!playing) return;
-    if (!visible()) { stopClip(); return; }
-    if (vid.readyState >= 2) paint(performance.now(), vid);
-    if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(onFrame); else requestAnimationFrame(onFrame);
+  var idle = null, act = null, vid = null, idleOn = false, ACTS = (o2.acts && o2.acts.length ? o2.acts : clipSrc ? [clipSrc] : []), lastAct = -1, lastWasAct = false, nextSrc = '', loopOn = false, lastPaint = 0;
+  function makeClip() {
+    if (REDUCE || act) return;
+    if (o2.idle) { idle = video(o2.idle, true); idle.addEventListener('error', function () { idleOn = false; }); }
+    if (ACTS.length) {
+      act = vid = video('', false);
+      act.addEventListener('ended', function () { stopClip(); });
+      act.addEventListener('error', function () { if (playing) stopClip(); });
+    }
+  }
+  /* one steady loop paints whichever video is running, at the clips' own 24 frames a second */
+  function loop(now) {
+    if (!loopOn) return;
+    if (!visible()) { sleep(); return; }
+    if (!playing && !idleOn) { loopOn = false; return; }   /* nothing moving: the still frame needs no repainting */
+    if (now - lastPaint >= 40 && !raf) { lastPaint = now; paint(now, source()); }
+    requestAnimationFrame(loop);
+  }
+  function wake() {
+    if (REDUCE || !want || !ready || !visible()) return;
+    if (idle && idle.paused) { var p = idle.play(); idleOn = true; if (p && p.catch) p.catch(function () { idleOn = false; }); }   /* low power mode and the like: stay still */
+    if (!loopOn && (idle || playing)) { loopOn = true; requestAnimationFrame(loop); }
+  }
+  function sleep() { loopOn = false; if (idle) idle.pause(); if (playing) stopClip(); }
+  function pick() {
+    if (!ACTS.length) return;
+    /* most of the time nothing happens. When something does, it is usually just a blink;
+       now and then it is one of the longer moments, never the same one twice running. */
+    if (o2.blink && (lastWasAct || Math.random() < .6)) { nextSrc = o2.blink; lastWasAct = false; }
+    else { var i = Math.floor(Math.random() * ACTS.length); if (ACTS.length > 1 && i === lastAct) i = (i + 1) % ACTS.length; lastAct = i; nextSrc = ACTS[i]; lastWasAct = true; }
+    if (act.getAttribute('src') !== nextSrc) { act.src = nextSrc; act.load(); }   /* fetched now, played when its turn comes */
   }
   function playClip() {
-    if (!clipOk || playing || !vid || !visible()) { schedule(); return; }
-    try { vid.currentTime = 0; } catch (e) {}
-    var p = vid.play();
-    playing = true; onFrame();
-    if (p && p.catch) p.catch(function () { clipOk = false; playing = false; settle(400); });   /* low power mode and the like: stay still */
+    if (!clipOk || playing || !act || !visible() || act.readyState < 2) { schedule(); return; }
+    try { act.currentTime = 0; } catch (e) {}
+    var p = act.play();
+    playing = true; wake(); if (!loopOn) { loopOn = true; requestAnimationFrame(loop); }
+    if (p && p.catch) p.catch(function () { clipOk = false; playing = false; settle(400); });
   }
   function stopClip() {
-    if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
-    playing = false; settle(700);   /* ease from the last frame back to the first */
+    if (act) act.pause();
+    playing = false; settle(700);   /* ease from the clip's last frame back into the idle */
     schedule();
   }
   var timer = 0;
   function schedule(first) {
-    clearTimeout(timer); if (REDUCE || !clipOk) return;
-    nextAt = first ? 3800 : 8000 + Math.random() * 5000;
+    clearTimeout(timer); if (REDUCE || !clipOk || !ACTS.length) return;
+    if (!playing) pick();
+    /* uneven on purpose: sometimes two moments come close together, sometimes there is a long quiet stretch */
+    var r = Math.random(); nextAt = first ? 6500 : r < .25 ? 4000 + Math.random() * 3000 : r < .75 ? 8000 + Math.random() * 7000 : 16000 + Math.random() * 10000;
     timer = setTimeout(function () { if (visible()) playClip(); else schedule(); }, nextAt);
   }
 
   function go() {
     if (!want || !ready) return;
     build(); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(still);
-    makeClip(); schedule(true);
+    makeClip(); schedule(true); setTimeout(wake, 1900);
   }
   img.onload = function () { ready = true; go(); };
   img.src = stillSrc;
-  var lw = 0, lh = 0;
-  addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 80) return; lw = innerWidth; lh = innerHeight;
+  var lw = innerWidth, lh = cv.parentNode.clientHeight;
+  /* a phone's toolbar sliding away changes the window height but not the hero: only a real change of shape rebuilds */
+  addEventListener('resize', function () { var ph = cv.parentNode.clientHeight; if (innerWidth === lw && ph === lh) return; lw = innerWidth; lh = ph;
     if (ready && want) { build(); speed = 0; paint(performance.now(), playing && vid ? vid : rest()); } });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) stopClip(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(cv);
-  return { show: function (sp, dl) { want = true; speed = sp || 0; delay = dl || 0; lw = innerWidth; lh = innerHeight; go(); },
+  document.addEventListener('visibilitychange', function () { if (document.hidden) sleep(); else wake(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) wake(); }).observe(cv);
+  return { show: function (sp, dl) { want = true; speed = sp || 0; delay = dl || 0; lw = innerWidth; lh = cv.parentNode.clientHeight; go(); },
            refit: function () { if (ready && want) { build(); paint(performance.now(), playing && vid ? vid : rest()); } },
            play: function () { playClip(); },
            geom: fit,
            tint: function (a) { tintT = a; settle(60); },
-           setActive: function (v) { active = v; if (!v && playing) stopClip(); } };
+           setActive: function (v) { active = v; if (v) wake(); else sleep(); } };
 }
 </script>
 <script>window.VOIN = window.VOIN || {}; VOIN.fxDelay = 3000; VOIN.glowRest = .34;
@@ -561,6 +599,8 @@ VOIN.page = function () {
   /* the headline is as big as the screen allows: the longest line runs edge to edge, or the three lines fill the height */
   function layoutHero() {
     var W = innerWidth, H = hero.clientHeight, mob = isMob(), LHT = .9;
+    /* measured flat: scrolled down, the hero is scaled back a little, and sizes read then would all come out small */
+    var tf = heroIn.style.transform; heroIn.style.transform = 'none';
     hh.style.setProperty('--hs', '100px');
     /* a phone gets three lines across the top; a wide screen gets four down the left, with the portrait beside them */
     var rows = mob ? [lines[0], pair, lines[3]] : lines, maxW = 0; rows.forEach(function (l) { maxW = Math.max(maxW, l.getBoundingClientRect().width); });
@@ -572,11 +612,13 @@ VOIN.page = function () {
     hh.style.setProperty('--hl', (mx - fs * .035).toFixed(1) + 'px'); hero.style.setProperty('--hl', mx + 'px');
     var ht = mob ? top : top + (H - top - bottom - rows.length * LHT * fs) / 2;
     hh.style.setProperty('--ht', ht.toFixed(1) + 'px'); hero.style.setProperty('--mt', (ht + rows.length * LHT * fs + 12).toFixed(1) + 'px');
+    heroIn.style.transform = tf;
   }
   /* the same letters, drawn once in cream at the exact spots the browser put them */
   function textMask(cv, dpr) {
     var m = document.createElement('canvas'); m.width = cv.width; m.height = cv.height;
     var x = m.getContext('2d'), cr = cv.getBoundingClientRect(), rg = document.createRange();
+    var tf = heroIn.style.transform; heroIn.style.transform = 'none'; cr = cv.getBoundingClientRect();
     x.scale(dpr, dpr); x.fillStyle = '#FBF6F0'; x.textBaseline = 'alphabetic';
     lines.forEach(function (l) {
       var cs = getComputedStyle(l), tn = l.firstChild; if (!tn || tn.nodeType !== 3) return;
@@ -586,12 +628,13 @@ VOIN.page = function () {
       var s = tn.data;
       for (var i = 0; i < s.length; i++) { if (s[i] === ' ') continue; rg.setStart(tn, i); rg.setEnd(tn, i + 1); x.fillText(s[i], rg.getBoundingClientRect().left - cr.left, base); }
     });
+    heroIn.style.transform = tf;
     return m;
   }
   layoutHero();
-  var lwW = innerWidth, lwH = innerHeight;
-  addEventListener('resize', function () { if (innerWidth === lwW && Math.abs(innerHeight - lwH) < 80) return; lwW = innerWidth; lwH = innerHeight; layoutHero(); });
-  var dots = HeroDots($('.hero-dots'), 'hero-still.jpg?v=4', 'hero-loop.mp4?v=4', { mask: textMask,
+  var lwW = innerWidth, lwH = hero.clientHeight;
+  addEventListener('resize', function () { if (innerWidth === lwW && hero.clientHeight === lwH) return; lwW = innerWidth; lwH = hero.clientHeight; layoutHero(); });
+  var dots = HeroDots($('.hero-dots'), 'hero-rest.jpg?v=1', 'hero-loop.mp4?v=4', { mask: textMask, idle: 'hero-idle.mp4?v=2', acts: ['hero-loop.mp4?v=4', 'hero-act-2.mp4?v=1', 'hero-act-3.mp4?v=1', 'hero-act-4.mp4?v=1'],
     /* the head sits in the middle of the space the words leave */
     headX: function (W) { return textRight + (W - textRight) * .5; } });
   V.heroDots = dots;
@@ -610,7 +653,7 @@ VOIN.page = function () {
   else reveal(false);
 
   /* ── 2. mission ── */
-  var mis = $('.mis'), rollIn = $('.roll-in'), say = $('.mis-say'), words = [], exG = $$('.ex-g'), rollN = rollIn ? rollIn.children.length : 0, rollAt = -1;
+  var mis = $('.mis'), rollIn = $('.swap'), say = $('.mis-say'), words = [], exG = $$('.ex-g'), rollN = rollIn ? rollIn.children.length : 0, rollAt = -1;
   if (say) {
     var txt = say.textContent.trim().split(/\s+/); say.setAttribute('aria-label', say.textContent.trim()); say.textContent = '';
     txt.forEach(function (w, i) { var s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; say.appendChild(s); if (i < txt.length - 1) say.appendChild(document.createTextNode(' ')); words.push(s); });
@@ -630,7 +673,22 @@ VOIN.page = function () {
   var lgBox = $('.lg'); if (lgBox && lgMark) lgBox.addEventListener('pointerenter', function () { lgMark.play(.8); });
 
   /* ── one scroll reader for the page ── */
-  var raf = 0, heroOff = false;
+  var raf = 0, heroOff = false, wkT = -1;
+  var stack = $('.sv-stack'), wk = $('.sv-stack .wk'), tail = $('.sv-tail'), wkHead = $('.wk-head'), wkRows = $$('.wk-row');
+  function seg(v, a, b) { return clamp((v - a) / (b - a), 0, 1); }
+  function io3(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  /* the list starts exactly behind the last card: pulled up by that card's height and the gap above it */
+  function pull() { if (!stack || RD || !cards.length) return; var last = cards[cards.length - 1]; stack.classList.add('deal'); stack.style.setProperty('--pull', (-(last.offsetHeight + (parseFloat(getComputedStyle(last).top) || 0))).toFixed(1) + 'px'); wkT = -1; }
+  if (RD) { wk = null; tail = null; } else {
+    pull(); addEventListener('resize', pull); wkHead.style.transformOrigin = '0 100%';
+    /* tabbing into the list before it has been dealt in: bring the page to where it is showing */
+    wk.addEventListener('focusin', function () { if (wkT >= 1) return; var y = tail.getBoundingClientRect().top + scrollY - wk.offsetHeight + tail.offsetHeight + 2; if (V.lenis) V.lenis.scrollTo(y, { duration: 1 }); else scrollTo(0, y); });
+  }
+  /* I make ___: the page settles on a word instead of stopping between two */
+  if (!RD && mis && V.magnet && rollN > 1) {
+    var mY = function () { return mis.getBoundingClientRect().top + scrollY; }, mS = function () { return (mis.offsetHeight - innerHeight) / (rollN - 1); };
+    V.magnet({ pts: [0, 1, 2, 3].slice(0, rollN), total: rollN - 1, P: function () { return (scrollY - mY()) / Math.max(1, mS()); }, y: function (P) { return mY() + P * mS(); } });
+  }
   function frame() {
     raf = 0; var vh = innerHeight, y = scrollY;
     /* the page rides up over the hero: it sinks back a little and dims */
@@ -642,16 +700,34 @@ VOIN.page = function () {
     /* I make: stuff, websites, brands, logos, stuff */
     if (mis && rollIn) {
       var r = mis.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-      var idx = p < .14 ? 0 : Math.min(rollN - 1, 1 + Math.floor((p - .14) / .86 * (rollN - 1) * .999));
-      if (idx !== rollAt) { rollAt = idx; exG.forEach(function (g, gi) { g.classList.toggle('on', gi === idx % exG.length); }); rollIn.style.transform = 'translate3d(0,' + (-idx * 1.3).toFixed(2) + 'em,0)'; }
-      var q = clamp((p - .03) / .8, 0, 1) * (words.length + 3);
+      var idx = Math.round(p * (rollN - 1));
+      if (idx !== rollAt) { rollAt = idx; exG.forEach(function (g, gi) { g.classList.toggle('on', gi === idx); }); [].forEach.call(rollIn.children, function (w, wi) { w.classList.toggle('on', wi === idx); }); }
+      var q = clamp(p / .9, 0, 1) * (words.length + 3);
       for (var i = 0; i < words.length; i++) words[i].style.setProperty('--o', (.16 + .84 * clamp(q - i, 0, 1)).toFixed(3));
     }
-    /* each card steps back as the next one lands on it */
-    for (var k = 0; k < cards.length - 1; k++) {
-      var a = cards[k].getBoundingClientRect(), b = cards[k + 1].getBoundingClientRect();
-      var c = clamp(1 - (b.top - a.top - 14) / Math.max(1, a.height), 0, 1);
-      inners[k].style.transform = c > 0 ? 'scale(' + (1 - c * .05).toFixed(4) + ')' : '';
+    /* each card steps back as the next one lands on it. Then, with all three stacked, they are dealt off
+       the screen one by one, and the work list they were sitting on comes up to meet you. */
+    var t = 0;
+    if (wk && tail) { t = clamp((wk.offsetHeight - tail.getBoundingClientRect().top) / Math.max(1, tail.offsetHeight), 0, 1); }
+    var W = innerWidth, outs = [[0, -1.12, -4, .22, .72], [-1.15, 0, -9, .1, .58], [1.15, 0, 9, 0, .46]];
+    for (var k = 0; k < cards.length; k++) {
+      var c = 0;
+      if (k < cards.length - 1) { var a = cards[k].getBoundingClientRect(), b = cards[k + 1].getBoundingClientRect(); c = clamp(1 - (b.top - a.top - 14) / Math.max(1, a.height), 0, 1); }
+      var o = outs[k] || outs[0], e = io3(seg(t, o[3], o[4])), tr = '';
+      if (e > 0) tr = 'translate3d(' + (o[0] * e * W).toFixed(1) + 'px,' + (o[1] * e * vh).toFixed(1) + 'px,0) rotate(' + (o[2] * e).toFixed(2) + 'deg) ';
+      if (c > 0 || e > 0) tr += 'scale(' + ((1 - c * .05) * (1 - e * .12)).toFixed(4) + ')';
+      inners[k].style.transform = tr;
+      var gone = e >= 1; if (cards[k].__gone !== gone) { cards[k].__gone = gone; cards[k].style.visibility = gone ? 'hidden' : ''; }
+    }
+    if (wk && tail && t !== wkT) {
+      wkT = t;
+      wk.style.opacity = t <= 0 ? '0' : ''; wk.style.pointerEvents = t < .7 ? 'none' : '';
+      var h = io3(seg(t, .26, .7));
+      wkHead.style.opacity = h.toFixed(3); wkHead.style.transform = h < 1 ? 'translate3d(0,' + ((1 - h) * 70).toFixed(1) + 'px,0) scale(' + (1 + (1 - h) * .14).toFixed(4) + ')' : '';
+      for (var n = 0; n < wkRows.length; n++) {
+        var r2 = io3(seg(t, .4 + n * .06, .76 + n * .06));
+        wkRows[n].style.opacity = r2.toFixed(3); wkRows[n].style.transform = r2 < 1 ? 'translate3d(' + ((n % 2 ? 1 : -1) * (1 - r2) * W * .12).toFixed(1) + 'px,0,0)' : '';
+      }
     }
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -660,6 +736,7 @@ VOIN.page = function () {
   frame();
 
   /* ── the sheet: a card grows into the full story ── */
+  var sScrim0 = $('.sheet-scrim'); if (sScrim0) ['wheel', 'touchmove'].forEach(function (ev) { sScrim0.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
   var sheet = $('.sheet'), sScrim = $('.sheet-scrim'), sX = $('.sheet-x'), sScroll = $('.sheet-scroll'), sFrom = null, sOpen = false, sTimer = 0;
   function target() { var W = innerWidth, H = innerHeight, m = W < 700 ? 8 : 24, w = Math.min(W - 2 * m, 1080), h = Math.min(H - 2 * m, 900); return { l: (W - w) / 2, t: (H - h) / 2, w: w, h: h }; }
   function setRect(r) { sheet.style.left = r.l + 'px'; sheet.style.top = r.t + 'px'; sheet.style.width = r.w + 'px'; sheet.style.height = r.h + 'px'; }

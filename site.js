@@ -680,13 +680,14 @@ VOIN.ctaScene = function (K, P, cta, kids) {
   }
   function setOpen(v, quiet) {
     if (open === v) return; open = v; V.menuOpen = v;
-    isl.classList.toggle('is-open', v); if (scrim) scrim.classList.toggle('on', v);
+    isl.classList.toggle('is-open', v); isl.classList.toggle('was-open', !v); clearTimeout(setOpen.t); if (!v) setOpen.t = setTimeout(function () { isl.classList.remove('was-open'); }, 800);
+    if (scrim) scrim.classList.toggle('on', v);
     btn.setAttribute('aria-expanded', v ? 'true' : 'false'); btn.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
     if (v) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
     size(quiet);
     if (V.lenis) v ? V.lenis.stop() : V.lenis.start();
   }
-  function setCompact(v) { if (compact === v || open) return; compact = v; isl.classList.toggle('is-compact', v); size(); }
+  function setCompact(v) { if (compact === v || open) return; isl.classList.remove('was-open'); compact = v; isl.classList.toggle('is-compact', v); size(); }
   menu.setAttribute('inert', '');
   size(true);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(true); });

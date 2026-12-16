@@ -21,7 +21,8 @@
 html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* a stopped page must not get overflow: hidden. With it the body turns into the scroller and every pinned section lets go. */
+.lenis.lenis-stopped { overscroll-behavior: none; }
 body {
   margin: 0; background: var(--cream); color: var(--ink);
   font: 400 17px/1.6 var(--f-sans); letter-spacing: -.005em;
@@ -234,8 +235,10 @@ html.has-cur .pj-next a:hover { opacity: 1 !important; }
 :root { --isl-top: calc(12px + var(--sat)); --spring: cubic-bezier(.3,1.2,.36,1); --glide: cubic-bezier(.32,.72,0,1); }
 .isl { --logo-w: 149.3px; --mark-w: 21px; position: fixed; z-index: 100; top: var(--isl-top); left: 0; right: 0; margin-inline: auto; width: max-content; height: 52px; max-width: calc(100vw - 16px);
   border-radius: 26px; background: var(--ink); color: var(--cream); overflow: hidden; contain: layout paint;
-  transition: width .6s var(--glide), height .6s var(--glide), border-radius .6s var(--glide); }
-.isl.is-open { border-radius: 30px; transition: width .66s var(--spring), height .66s var(--spring), border-radius .5s var(--glide); }
+  transition: width .5s var(--glide), height .5s var(--glide), border-radius .5s var(--glide); }
+/* closing: it narrows first, then draws up. opening: it drops down first, then widens. */
+.isl.was-open { transition: width .42s var(--glide), height .5s var(--glide) .26s; }
+.isl.is-open { transition: height .55s var(--glide), width .6s var(--spring) .3s; }
 .isl-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 8px 0 18px; }
 .isl .logo { display: flex; align-items: center; color: var(--cream); height: 52px; flex: none; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .isl-logo-clip { display: block; overflow: hidden; width: var(--logo-w); transition: width .6s var(--glide); }
@@ -257,9 +260,9 @@ html.has-cur .pj-next a:hover { opacity: 1 !important; }
 .isl-btn i b { display: block; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform .55s var(--glide); }
 .isl.is-open .isl-btn i b:nth-child(1) { transform: translate3d(0, 3.3px, 0) rotate(45deg); }
 .isl.is-open .isl-btn i b:nth-child(2) { transform: translate3d(0, -3.3px, 0) rotate(-45deg); }
-.isl-menu { box-sizing: border-box; padding: 6px 10px 10px; visibility: hidden; transition: visibility 0s linear .3s; }
+.isl-menu { box-sizing: border-box; padding: 2px 8px 8px; visibility: hidden; transition: visibility 0s linear .3s; }
 .isl.is-open .isl-menu { visibility: visible; transition: none; }
-.isl-link { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 14px 11px; border-radius: 18px; text-decoration: none; color: var(--cream);
+.isl-link { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 10px 11px; border-radius: 18px; text-decoration: none; color: var(--cream);
   font: 500 clamp(36px, 9.4vw, 50px)/1.06 var(--f-sans); letter-spacing: -.045em; -webkit-tap-highlight-color: transparent;
   opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .22s linear, transform .3s var(--glide), background-color .25s linear; }
 .isl-link small { font: 400 14px/1.2 var(--f-sans); letter-spacing: -.004em; color: rgba(251,246,240,.62); white-space: nowrap; }
@@ -267,12 +270,12 @@ html.has-cur .pj-next a:hover { opacity: 1 !important; }
 .isl-link[aria-current="page"] small::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--coral) 55%, var(--lilac)); }
 @media (hover: hover) { .isl-link:hover { background: rgba(251,246,240,.09); } }
 .isl-link:active { background: rgba(251,246,240,.14); }
-.isl-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 8px 14px 0; padding: 14px 0 6px; border-top: 1px solid rgba(251,246,240,.16);
+.isl-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 8px 10px 0; padding: 14px 0 8px; border-top: 1px solid rgba(251,246,240,.16);
   font: 400 14px/1.3 var(--f-sans); opacity: 0; transition: opacity .2s linear; }
 .isl-foot a { color: var(--cream); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
 .isl-foot a:hover { background-size: 100% 1px; }
-.isl.is-open .isl-link { opacity: 1; transform: none; transition: opacity .45s linear calc(.14s + var(--i) * .055s), transform .8s var(--ease) calc(.1s + var(--i) * .055s), background-color .25s linear; }
-.isl.is-open .isl-foot { opacity: 1; transition: opacity .5s linear .36s; }
+.isl.is-open .isl-link { opacity: 1; transform: none; transition: opacity .45s linear calc(.5s + var(--i) * .055s), transform .8s var(--ease) calc(.46s + var(--i) * .055s), background-color .25s linear; }
+.isl.is-open .isl-foot { opacity: 1; transition: opacity .5s linear .72s; }
 .scrim { position: fixed; inset: 0; z-index: 98; background: rgba(30,26,29,.2); -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15);
   opacity: 0; visibility: hidden; transition: opacity .4s linear, visibility 0s linear .4s; touch-action: none; }
 .scrim.on { opacity: 1; visibility: visible; transition: opacity .45s linear; }
@@ -298,3 +301,6 @@ html.no-motion .veil { visibility: hidden !important; }
 .veil.evo .vsw-g { animation: vsw-grow 253ms linear both; }
 .veil.evo .vsw-z { animation: vsw-fuse 253ms linear both; }
 .veil.evo .vsw-t { animation: vsw-go 253ms linear both; }
+
+/* clip sideways overflow without turning the body into a scroller, which would un-pin every sticky section */
+@supports (overflow: clip) { html { overflow-x: clip; } body { overflow-x: clip; } }
