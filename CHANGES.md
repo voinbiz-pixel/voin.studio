@@ -9,6 +9,7 @@
 - Phone headline is measured again after the bold font loads, with a small safety margin, so the last letter no longer touches the edge.
 - Removed the small labels above project titles and inside the card sheets, and the line under "What I make."
 - Branding and Logos cards are tighter and larger on phones.
+- Phones: the portrait is large enough that the hair runs up behind the headline, so the letters turn white over it as on desktop. The name and title line moved to the bottom of the hero.
 - Say hi: a round spinning "Start a project" stamp and the email written large.
 
 # Voin.Studio v5

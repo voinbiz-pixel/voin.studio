@@ -248,7 +248,7 @@ html.has-cur .end a:hover { opacity: 1 !important; }
 .ftr { position: relative; z-index: 2; }
 
 @media (max-width: 760px), (max-aspect-ratio: 82/100) {
-  .hero-meta { top: var(--mt, 40vh); bottom: auto; font-size: 15px; }
+  .hero-meta { top: auto; bottom: calc(18px + var(--sab)); font-size: 15px; color: var(--cream); text-shadow: 0 0 12px rgba(30,26,29,.6); }
   .hl-pair { display: block; width: fit-content; } .hl-pair .hl { display: inline-block; }
   .mis-h { flex-direction: column; } .roll { margin-top: -.3em; }
   .sv { height: auto; min-height: 0; }
@@ -424,7 +424,7 @@ function HeroDots(cv, stillSrc, clipSrc, o2) {
 
   function fit() {
     var W = innerWidth, H = cv.parentNode.clientHeight || innerHeight, mob = W < 761 || W / H < .82, f = { w: W, h: H }, iw = FW, ih = FH, gs, ox;
-    if (mob) { gs = Math.min(f.w * 1.42 / (BW * iw), f.h * .63 / ((1 - HT) * ih)); ox = f.w * .5 - HX * iw * gs; }
+    if (mob) { gs = Math.min(f.w * 1.6 / (BW * iw), f.h * .84 / ((1 - HT) * ih));   /* big enough that the hair runs up behind the words */ ox = f.w * .5 - HX * iw * gs; }
     else { gs = f.h * .93 / ((1 - HT) * ih); ox = (o2.headX ? o2.headX(f.w, f.h) : f.w * .715) - HX * iw * gs; }
     return { m: 0, mob: mob, F: f, iw: iw, ih: ih, gs: gs, ox: ox, oy: f.h - ih * gs };
   }
