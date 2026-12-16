@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<style>html{background:#FBF6F0;color-scheme:light}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation:none}html.is-booting body{visibility:hidden;animation:vb 0s 4s forwards}@keyframes vb{to{visibility:visible}}</style>
-<title>Voin.Studio | NinjaVoin makes stuff</title>
-<meta name="description" content="The world got boring. Voin.Studio is where NinjaVoin makes the other stuff: website design, logos and branding.">
+<style>html{background:#FBF6F0;color-scheme:light}html.is-intro,html.is-entering{background:#1E1A1D}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation:none}html.is-booting body{visibility:hidden;animation:vb 0s 4s forwards}@keyframes vb{to{visibility:visible}}</style>
+<title>Voin.Studio | Brand and web design studio</title>
+<meta name="description" content="Voin.Studio is a brand and web design studio in New York, run by NinjaVoin. Websites, branding and logos, designed and built by one person.">
 <link rel="canonical" href="https://www.voin.studio/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Voin.Studio">
-<meta property="og:title" content="Voin.Studio | NinjaVoin makes stuff"><meta property="og:description" content="The world got boring. Voin.Studio is where NinjaVoin makes the other stuff: website design, logos and branding."><meta property="og:url" content="https://www.voin.studio/">
+<meta property="og:title" content="Voin.Studio | Brand and web design studio"><meta property="og:description" content="Voin.Studio is a brand and web design studio in New York, run by NinjaVoin. Websites, branding and logos, designed and built by one person."><meta property="og:url" content="https://www.voin.studio/">
 <meta property="og:image" content="https://www.voin.studio/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF6F0">
@@ -17,275 +17,326 @@
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script>if(location.protocol!=='file:')[400].forEach(function(w){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='pjs-'+w+'.woff2';document.head.appendChild(l)})</script>
+<script>if(location.protocol!=='file:')[400,600].forEach(function(w){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='pjs-'+w+'.woff2';document.head.appendChild(l)})</script>
 <script>document.documentElement.classList.add('js','is-booting');try{var _n=performance.getEntriesByType('navigation')[0];if(_n&&(_n.type==='reload'||_n.type==='back_forward'))document.documentElement.classList.add('is-again')}catch(e){}try{if(sessionStorage.getItem('voin:wave')==='1'){document.documentElement.classList.add('is-entering');sessionStorage.removeItem('voin:wave')}}catch(e){}var _h=document.documentElement.classList;if(!_h.contains('is-again')&&!_h.contains('is-entering')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)_h.add('is-intro');</script>
-<link rel="preload" href="site.css?v=3" as="style">
-<link rel="stylesheet" href="site.css?v=3">
-<style>/* a reload of the home page: the moment before it paints is sunset, not cream */
-html.js .hero-media { opacity: 0; }
-html.js .hero-mark { opacity: 0; }
-html.no-motion .hero-media, html.no-motion .hero-mark { opacity: 1; }
-.hero-line { font: 400 clamp(30px, 3.6vw, 58px)/1.04 var(--f-sans); letter-spacing: -.034em; max-width: none; margin: 0; }
-.hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.hero-line2 { text-align: right; }
-@media (max-width: 720px) { .hero-foot { flex-direction: column; align-items: stretch; gap: 6px; } }
-.i-hi, .sc-title { font: 400 clamp(28px, 3.4vw, 54px)/1.06 var(--f-sans); letter-spacing: -.03em; }
-.i-big { font: 400 clamp(56px, 12vw, 200px)/.95 var(--f-sans); letter-spacing: -.05em; }
-.i-rest { font: 400 clamp(18px, 1.6vw, 24px)/1.45 var(--f-sans); letter-spacing: -.014em; color: var(--ink-2); max-width: 34ch; text-wrap: pretty; }
-/* bento tiles */
-.bt { display: block; text-decoration: none; color: var(--ink); border-radius: 24px; -webkit-tap-highlight-color: transparent; }
-.bt-face { position: absolute; inset: 0; display: block; border-radius: inherit; overflow: hidden; container-type: size; }
-.bt-face .ph { position: absolute; inset: 0; background: var(--ph); }
-.bt-cap { position: absolute; left: clamp(14px, 1.4vw, 22px); top: clamp(12px, 1.3vw, 20px); right: 16px; display: flex; flex-direction: column; gap: 3px; z-index: 2; }
-.bt-name { font: 500 clamp(16px, 1.3vw, 20px)/1.2 var(--f-sans); letter-spacing: -.016em; }
-.bt-what { font: 400 clamp(15px, 1.1vw, 17px)/1.35 var(--f-sans); color: var(--ink); opacity: 0; transform: translate3d(0, 6px, 0);
-  transition: opacity .5s var(--ease), transform .7s var(--ease); }
-.bt::before { content: ""; position: absolute; inset: 8%; z-index: -1; border-radius: inherit; pointer-events: none; filter: blur(34px);
-  background: conic-gradient(from var(--a), var(--apricot), var(--rose), var(--lilac), var(--haze), var(--gold), var(--apricot));
-  opacity: 0; transition: opacity .8s var(--ease), inset .8s var(--ease); animation: spinA 8s linear infinite; }
+<link rel="preload" href="site.css?v=5" as="style">
+<link rel="stylesheet" href="site.css?v=5">
+<style>/* ═══ home v5 ═══ hero, mission, what I make, stuff I made, say hi */
+html.js .hero-bg { opacity: 0; }
+:root { --pad: clamp(16px, 2.2vw, 32px); --disp: -.055em; }
+
+/* ── 1. hero: the whole screen, one sentence, one face ── */
+.hero { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: #F6C9A9; }
+.hero-in { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
+.hero-bg, .hero-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-bg { transition: opacity 1.2s linear; }
+.hero-h { position: absolute; left: var(--hl, 24px); top: var(--ht, 96px); margin: 0; font: 600 var(--hs, 18vw)/.9 var(--f-sans); letter-spacing: -.062em; color: var(--ink); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hero-h, .hero-h * { transition: none !important; } }
+.hl { display: block; width: fit-content; }
+.hl-pair { display: contents; }
+.hero-dots { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+.hero-meta { position: absolute; bottom: calc(20px + var(--sab)); margin: 0; font: 500 14.5px/1.2 var(--f-sans); letter-spacing: -.006em; color: var(--ink); }
+.hero-meta { left: var(--hl, 24px); }
+.hero-shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hl { clip-path: inset(105% -6% -24% -6%); transition: clip-path 1.15s var(--ease); transition-delay: calc(var(--i) * 90ms); }
+  html.js .hero.on .hl { clip-path: inset(-24% -6% -24% -6%); }
+  html.js .hero-meta { opacity: 0; transition: opacity .9s linear .5s; }
+  html.js .hero.on .hero-meta { opacity: 1; }
+}
+
+/* everything after the hero rides up over it */
+.page { position: relative; z-index: 2; background: var(--cream); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+.sec-h { font: 600 clamp(44px, 7vw, 120px)/.94 var(--f-sans); letter-spacing: var(--disp); text-wrap: balance; }
+.sec-lead { font: 400 clamp(18px, 1.55vw, 23px)/1.42 var(--f-sans); letter-spacing: -.014em; color: var(--ink-2); max-width: 30ch; text-wrap: pretty; }
+
+/* ── 2. mission: I make stuff ── */
+.mis { position: relative; padding: clamp(96px, 14vw, 200px) var(--gx) clamp(72px, 10vw, 150px); }
+.mis-hi { font: 500 clamp(18px, 1.7vw, 26px)/1.2 var(--f-sans); letter-spacing: -.018em; margin-bottom: clamp(10px, 1.4vw, 22px); }
+.mis-h { display: flex; flex-wrap: wrap; column-gap: .22em; margin: -.1em 0 -.1em -.04em; font: 600 clamp(58px, min(11.4vw, 21vh), 230px)/1.3 var(--f-sans); letter-spacing: -.06em; }
+.mis-i { white-space: nowrap; }
+.roll { display: block; height: 1.3em; overflow: hidden; padding-right: .08em; }
+.roll-in { display: block; transition: transform .85s cubic-bezier(.62,0,.12,1); }
+.roll-in span { display: block; height: 1.3em; white-space: nowrap; }
+.mis-say { max-width: 27ch; margin-top: clamp(26px, 3.6vw, 60px); font: 400 clamp(23px, 2.7vw, 44px)/1.2 var(--f-sans); letter-spacing: -.03em; text-wrap: pretty; }
+.mis-say .w { opacity: var(--o, 1); transition: opacity .3s linear; }
+@media (min-width: 900px) { .mis-say { margin-left: auto; margin-right: 4vw; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .mis { height: 330vh; padding-top: 0; padding-bottom: 0; }
+  html.js .mis-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+}
+
+/* ── 3. what I make: three cards that stack, each opens ── */
+.show { position: relative; padding-top: clamp(40px, 6vw, 96px); }
+.show-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-bottom: clamp(28px, 3.6vw, 56px); }
+.sv-stack { --sv-top: calc(76px + var(--sat)); padding: 0 var(--pad) clamp(40px, 6vw, 96px); }
+.sv { --n: 0; position: sticky; top: calc(var(--sv-top) + var(--n) * 14px); height: calc(100vh - var(--sv-top) - 28px - var(--pad)); height: calc(100svh - var(--sv-top) - 28px - var(--pad)); min-height: 480px; margin-bottom: 26px; }
+.sv:last-child { margin-bottom: 0; }
+.sv-in { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: var(--r-panel); overflow: hidden; background: var(--bg); color: var(--fg); cursor: pointer; transform-origin: 50% 0; will-change: transform; }
+.sv-web { --bg: var(--ink); --fg: var(--cream); --btn: var(--cream); --btn-fg: var(--ink); --hair: rgba(251,246,240,.2); }
+.sv-brand { --bg: var(--bloom); --fg: var(--ink); --btn: var(--ink); --btn-fg: var(--cream); --hair: rgba(30,26,29,.22); }
+.sv-logo { --bg: #E3DAFA; --fg: var(--ink); --btn: var(--ink); --btn-fg: var(--cream); --hair: rgba(30,26,29,.2); }
+.sv-txt { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 3.2vw, 52px); min-width: 0; }
+.sv-n { font: 500 15px/1 var(--f-sans); letter-spacing: -.004em; }
+.sv-t { margin-top: clamp(12px, 1.4vw, 22px); font: 600 clamp(46px, min(6.6vw, 12vh), 118px)/.92 var(--f-sans); letter-spacing: -.058em; }
+.sv-lead { max-width: 24ch; font: 400 clamp(18px, 1.6vw, 24px)/1.32 var(--f-sans); letter-spacing: -.018em; text-wrap: pretty; }
+.sv-more { display: inline-flex; align-items: center; gap: 14px; height: 54px; margin-top: clamp(18px, 2vw, 30px); padding: 0 9px 0 24px; border: 0; border-radius: 27px; cursor: pointer;
+  background: var(--btn); color: var(--btn-fg); font: 500 15.5px/1 var(--f-sans); letter-spacing: -.008em; -webkit-tap-highlight-color: transparent; transition: scale .35s var(--ease); }
+.sv-more i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--btn-fg); color: var(--btn); transition: transform .6s var(--ease); }
+.sv-more i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (hover: hover) { .sv-in:hover .sv-more i { transform: rotate(90deg); } }
+.sv-more:active { scale: .95; }
+.sv-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.sv-vis { position: relative; min-width: 0; min-height: 0; }
+
+/* websites: this site, small, scrolling by itself */
+.bw { position: absolute; left: 4%; top: 11%; width: 108%; height: 100%; border-radius: 20px 0 0 0; background: var(--cream); color: var(--ink); overflow: hidden; font-size: clamp(7px, .86vw, 13px); }
+.bw-bar { position: relative; z-index: 2; display: flex; align-items: center; height: 4em; padding: 0 1.4em; background: var(--cream); border-bottom: 1px solid var(--line); }
+.bw-url { display: inline-flex; align-items: center; gap: .6em; height: 2.3em; padding: 0 1.1em; border-radius: 2em; background: var(--cream-3); font: 500 1.05em/1 var(--f-sans); }
+.bw-url::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--coral) 55%, var(--lilac)); }
+.bw-page { animation: bw-scroll 16s cubic-bezier(.45,0,.55,1) infinite alternate; animation-play-state: paused; }
+.sv.in .bw-page, .sv.in .ph-page { animation-play-state: running; }
+@keyframes bw-scroll { 0%, 10% { transform: translate3d(0, 0, 0); } 90%, 100% { transform: translate3d(0, -46em, 0); } }
+.mini-hero { position: relative; height: 34em; background: var(--bloom); padding: 5.4em 2em 0; }
+.mini-nav { position: absolute; left: 50%; top: 1.2em; transform: translateX(-50%); display: flex; align-items: center; height: 2.6em; padding: 0 1.2em; border-radius: 1.3em; background: var(--ink); color: var(--cream); }
+.mini-nav svg { height: 1em; width: auto; }
+.mini-h { font: 600 6.3em/.9 var(--f-sans); letter-spacing: -.06em; }
+.mini-sec { padding: 5em 2em 4em; }
+.mini-sec p { font: 600 6.4em/1 var(--f-sans); letter-spacing: -.06em; }
+.mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; padding: 0 2em 4em; }
+.mini-cards i { display: block; height: 16em; border-radius: 1.6em; }
+.mini-cards i:nth-child(1) { background: var(--ink); } .mini-cards i:nth-child(2) { background: var(--bloom); } .mini-cards i:nth-child(3) { background: #E3DAFA; }
+.mini-list { padding: 0 2em 4em; }
+.mini-list p { display: flex; justify-content: space-between; padding: 1.1em 0; border-top: 1px solid var(--line-2); font: 600 2.6em/1 var(--f-sans); letter-spacing: -.05em; }
+.mini-list p span { font: 400 .42em/1 var(--f-sans); letter-spacing: -.01em; align-self: center; }
+.mini-end { margin: 0 1em 1em; height: 22em; border-radius: 2em; background: var(--bloom); display: grid; place-items: center; font: 600 9em/1 var(--f-sans); letter-spacing: -.06em; }
+.ph { position: absolute; left: -5%; bottom: -5%; width: clamp(120px, 25%, 224px); aspect-ratio: 9 / 18.4; border-radius: clamp(22px, 2.4vw, 34px); border: clamp(5px, .5vw, 8px) solid #37313a; background: var(--cream); color: var(--ink); overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,.45); container-type: inline-size; }
+.ph-page { font-size: 2.7cqw; animation: bw-scroll 16s cubic-bezier(.45,0,.55,1) infinite alternate; animation-play-state: paused; }
+.ph .mini-hero { height: 58em; padding-top: 8em; } .ph .mini-h { font-size: 6.4em; } .ph .mini-nav { top: 2.4em; } .ph .mini-sec p { font-size: 5.4em; } .ph .mini-list p { font-size: 2.2em; } .ph .mini-cards { grid-template-columns: 1fr; } .ph .mini-cards i { height: 22em; }
+
+/* branding: the studio's own kit, laid out on the table */
+.bk { position: absolute; inset: 0; }
+.bk > * { position: absolute; border-radius: clamp(14px, 1.5vw, 24px); box-shadow: 0 24px 50px rgba(72,40,60,.2); transition: transform 1.3s var(--ease), opacity .8s linear; transition-delay: calc(var(--i) * 90ms); }
+.bk-card { --r: -6deg; left: 6%; top: 13%; width: 56%; aspect-ratio: 1.72; background: var(--cream); padding: 6%; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(var(--r)); }
+.bk-card svg { width: 62%; height: auto; }
+.bk-card p { font: 500 clamp(11px, 1.05vw, 16px)/1.4 var(--f-sans); letter-spacing: -.008em; }
+.bk-type { --r: 5deg; right: 6%; top: 7%; width: 31%; aspect-ratio: .86; background: var(--ink); color: var(--cream); padding: 5%; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(var(--r)); }
+.bk-type b { font: 600 clamp(48px, 7vw, 124px)/.9 var(--f-sans); letter-spacing: -.06em; }
+.bk-type span { font: 400 clamp(10px, .95vw, 14px)/1.3 var(--f-sans); }
+.bk-sw { --r: 3deg; right: 9%; bottom: 12%; width: 58%; display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; background: var(--cream); transform: rotate(var(--r)); }
+.bk-sw i { display: flex; align-items: flex-end; aspect-ratio: .62; padding: 10%; font: 500 clamp(8px, .78vw, 12px)/1 var(--f-sans); font-style: normal; letter-spacing: 0; }
+.bk-icon { --r: -9deg; left: 10%; bottom: 9%; width: 21%; aspect-ratio: 1; border-radius: 24% !important; background: var(--ink); color: var(--cream); display: grid; place-items: center; transform: rotate(var(--r)); }
+.bk-icon svg { width: 56%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .sv:not(.in) .bk > * { opacity: 0; transform: translate3d(0, 70px, 0) rotate(calc(var(--r) * 2.4)); }
+}
+
+/* logos: the mark on its grid */
+.lg { position: absolute; inset: 0; display: grid; place-items: center; background-image: radial-gradient(circle, rgba(30,26,29,.2) 1.2px, transparent 1.6px); background-size: 26px 26px; background-position: center; }
+.lg-mark { width: auto; height: 58%; max-width: 74%; overflow: visible; margin-top: -7%; }
+.lg-guides { fill: none; stroke: #E3DAFA; stroke-width: 1; opacity: .5; }
+.lg-guides line { stroke-dasharray: 3 4; }
+.lg-pts { fill: #E3DAFA; }
+.lg-outer { fill: none; stroke: var(--ink); stroke-width: .7; opacity: .34; stroke-dasharray: 3 5; }
+.lg-sizes { position: absolute; left: 0; right: 0; bottom: clamp(20px, 3vw, 44px); display: flex; justify-content: center; align-items: flex-end; gap: clamp(22px, 3vw, 48px); }
+.lg-sizes span { display: grid; justify-items: center; gap: 10px; font: 500 12.5px/1 var(--f-sans); }
+.lg-sizes svg { height: auto; }
+
+/* the sheet a card opens into */
+.sheet-scrim { z-index: 140; }
+.sheet { position: fixed; z-index: 141; left: 0; top: 0; overflow: hidden; border-radius: var(--r-panel); background: var(--bg); color: var(--fg); visibility: hidden;
+  transition: left .7s var(--glide), top .7s var(--glide), width .7s var(--glide), height .7s var(--glide), border-radius .7s var(--glide); }
+.sheet.t-web { --bg: var(--ink); --fg: var(--cream); --btn: var(--cream); --btn-fg: var(--ink); --hair: rgba(251,246,240,.2); --chip: rgba(251,246,240,.1); }
+.sheet.t-brand { --bg: var(--bloom); --fg: var(--ink); --btn: var(--ink); --btn-fg: var(--cream); --hair: rgba(30,26,29,.24); --chip: rgba(251,246,240,.5); }
+.sheet.t-logo { --bg: #E3DAFA; --fg: var(--ink); --btn: var(--ink); --btn-fg: var(--cream); --hair: rgba(30,26,29,.2); --chip: rgba(251,246,240,.6); }
+.sheet-x { position: absolute; z-index: 3; right: clamp(14px, 1.6vw, 22px); top: clamp(14px, 1.6vw, 22px); width: 46px; height: 46px; background: var(--btn); color: var(--btn-fg); opacity: 0; transition: opacity .3s linear, scale .35s var(--ease); }
+.sheet-x svg { width: 18px; height: 18px; }
+.sheet-x:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.sheet-scroll { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; opacity: 0; transition: opacity .25s linear; }
+.sheet.on .sheet-scroll { opacity: 1; transition: opacity .5s linear .28s; }
+.sheet.on .sheet-x { opacity: 1; transition: opacity .4s linear .3s, scale .35s var(--ease); }
+.sheet-c { width: min(100vw - 16px, 1080px); padding: clamp(26px, 4vw, 64px) clamp(22px, 4vw, 64px) clamp(30px, 4vw, 60px); }
+.sheet-c[hidden] { display: none; }
+.sh-k { font: 500 15px/1 var(--f-sans); }
+.sh-t { max-width: 13ch; margin-top: clamp(14px, 1.6vw, 24px); font: 600 clamp(40px, 6vw, 92px)/.94 var(--f-sans); letter-spacing: -.056em; text-wrap: balance; }
+.sh-lead { max-width: 34ch; margin-top: clamp(22px, 2.8vw, 40px); font: 400 clamp(20px, 2.1vw, 30px)/1.28 var(--f-sans); letter-spacing: -.024em; text-wrap: pretty; }
+.sh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 5vw, 72px); }
+.sh-grid h3 { padding-bottom: 14px; border-bottom: 1px solid var(--hair); font: 500 15px/1.2 var(--f-sans); letter-spacing: -.004em; }
+.sh-list li, .sh-steps li { padding: 14px 0; border-bottom: 1px solid var(--hair); font: 400 clamp(17px, 1.5vw, 21px)/1.32 var(--f-sans); letter-spacing: -.016em; }
+.sh-steps { counter-reset: s; }
+.sh-steps li { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+.sh-steps b { font-weight: 600; }
+.sh-foot { display: flex; align-items: center; justify-content: space-between; gap: 22px 32px; flex-wrap: wrap; margin-top: clamp(34px, 4.4vw, 64px); }
+.sh-seen { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 500 15px/1 var(--f-sans); }
+.sh-seen span { margin-right: 6px; }
+.sh-seen a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: var(--chip); color: var(--fg); text-decoration: none; transition: background-color .3s linear, color .3s linear; }
+@media (hover: hover) { .sh-seen a:hover { background: var(--btn); color: var(--btn-fg); } }
+html.has-cur .sheet a:hover { opacity: 1 !important; }
+.sh-go { display: inline-flex; align-items: center; gap: 14px; height: 58px; padding: 0 10px 0 26px; border-radius: 29px; background: var(--btn); color: var(--btn-fg); text-decoration: none; font: 500 16px/1 var(--f-sans); letter-spacing: -.008em; transition: scale .35s var(--ease); }
+.sh-go i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--btn-fg); color: var(--btn); transition: transform .6s var(--ease); }
+.sh-go i svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .sh-go:hover i { transform: translate3d(4px, 0, 0); } }
+.sh-go:active { scale: .96; }
+.sheet a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* ── 4. stuff I made ── */
+.wk { padding: clamp(80px, 11vw, 180px) 0 0; }
+.wk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(26px, 3.4vw, 52px); }
+.wk-all { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 24px; box-shadow: inset 0 0 0 1.5px rgba(30,26,29,.3); text-decoration: none; font: 500 15px/1 var(--f-sans); transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
+@media (hover: hover) { .wk-all:hover { background: var(--ink); color: var(--cream); box-shadow: inset 0 0 0 1.5px var(--ink); } }
+html.has-cur .wk a:hover { opacity: 1 !important; }
+.wk-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: clamp(16px, 3vw, 48px); padding: clamp(16px, 2vw, 30px) var(--gx); border-top: 1px solid var(--line-2); text-decoration: none; color: var(--ink); isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.wk-row:last-child { border-bottom: 1px solid var(--line-2); }
+.wk-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s var(--glide); }
+.wk-n { font: 600 clamp(32px, 6vw, 96px)/1 var(--f-sans); letter-spacing: -.058em; transition: transform .6s var(--ease); text-wrap: balance; }
+.wk-t { font: 400 clamp(15px, 1.3vw, 19px)/1.2 var(--f-sans); letter-spacing: -.01em; text-align: right; }
+.wk-a { display: grid; place-items: center; width: clamp(40px, 4vw, 60px); height: clamp(40px, 4vw, 60px); border-radius: 50%; background: var(--ink); color: var(--cream); transition: background-color .4s var(--ease), color .4s var(--ease), transform .6s var(--ease); }
+.wk-a svg { width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) {
-  .bt:hover::before { opacity: .6; inset: -3%; }
-  .bt:hover .bt-what { opacity: 1; transform: none; }
-  .bt:hover .bt-face .mock { transform: translate(-50%, -50%) scale(1.05); }
+  .wk-row:hover { color: var(--cream); } .wk-row:hover::before { transform: none; }
+  .wk-row:hover .wk-n { transform: translate3d(1.2vw, 0, 0); } .wk-row:hover .wk-a { background: var(--cream); color: var(--ink); transform: rotate(-45deg); }
 }
-.bt:focus-visible { outline: none; }
-.bt:focus-visible::before { opacity: .6; }
-.bt:focus-visible .bt-what { opacity: 1; transform: none; }
-.bt-type .bt-face { background: var(--cream-3); }
-.bt-word { position: absolute; left: 50%; top: 56%; width: 80%; transform: translate(-50%, -50%); color: var(--ink); transition: transform 1s var(--ease); }
-.bt-word svg { width: 100%; height: auto; display: block; }
-@media (hover: hover) { .bt-type:hover .bt-word { transform: translate(-50%, -50%) scale(1.06); } }
-.qbox { position: absolute; left: 50%; top: 56%; width: min(46cqw, 46cqh); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-8deg);
-  border-radius: 22%; background: rgba(255,255,255,.9); display: grid; place-items: center;
-  transition: transform 1s var(--ease); }
-.qbox span { font: 300 min(30cqw, 30cqh)/1 var(--f-sans); color: var(--ink); }
-@media (hover: hover) { .bt-box:hover .qbox { transform: translate(-50%, -50%) rotate(6deg) scale(1.06); } }
-/* ── calm version: reduced motion keeps everything, stacked ───── */
-.stage-pin { position: relative; }
-.veil { display: none; }
-.hero-media { position: relative; height: 100vh; height: 100svh; background: #F6C9A9; overflow: hidden; }
-.hero-brand { position: absolute; left: 0; right: 0; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: clamp(22px, 3.6vh, 44px); color: var(--ink); pointer-events: none; padding-bottom: 4vh; z-index: 2; }
-.hero-foot { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100svh - clamp(26px, 5vh, 56px)); transform: translateY(-100%); z-index: 2; }
-.sc { position: relative; padding: clamp(96px, 13vw, 180px) var(--gutter) 0; max-width: var(--maxw); margin: 0 auto; }
-.i-big { margin: 10px 0 24px; }
-.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin-top: clamp(32px, 5vw, 64px); }
-.bt { position: relative; aspect-ratio: 4 / 3; }
-.sc-cta { text-align: center; padding-bottom: clamp(40px, 6vw, 80px); }
-@media (max-width: 760px) { .bento { grid-template-columns: 1fr; } }
-/* ── live version: the stage pins and the director takes over ─── */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .stage { height: calc(var(--units, 10) * 100vh); height: calc(var(--units, 10) * 100svh); }
-  html.js .stage-pin { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--cream); }
-  html.js .stage-pin > .vprobe { position: absolute; left: 0; top: 0; width: 1px; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
-  html.js .hero-media { position: absolute; inset: 0; height: auto; background: none; overflow: visible; }
-  html.js .liq { background: #F6C9A9; }
-  html.js .veil { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-  html.js .v-letters { shape-rendering: geometricPrecision; }
-  html.js .hero-brand { inset: 0 0 var(--bar) 0; height: auto; z-index: 4; will-change: transform, opacity; }
-  html.js .hero-foot { top: auto; bottom: calc(var(--bar) + clamp(26px, 5vh, 56px)); transform: none; z-index: 4; will-change: transform, opacity; }
-  html.js .sc { position: absolute; inset: 0 0 var(--bar) 0; padding: 0; max-width: none; margin: 0; visibility: hidden; z-index: 5; }
-  html.js .sc-title { position: absolute; left: var(--gutter); top: calc(var(--hdr) + 2vh); }
+.wk-row:active { color: var(--cream); } .wk-row:active::before { transform: none; } .wk-row:active .wk-a { background: var(--cream); color: var(--ink); }
+.wk-row, .wk-row .wk-t { transition: color .35s var(--ease); }
 
-  /* the big line is drawn by the veil; the text stays for readers and search */
-  html.js .i-big { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
-  html.js .i-hi { position: absolute; left: var(--hi-x, var(--gutter)); top: var(--hi-y, 20vh); }
-  html.js .i-rest { position: absolute; left: var(--rest-x, 50vw); top: var(--rest-y, 70vh); width: var(--rest-w, 36ch); max-width: none; }
-  html.js .sc-intro > * { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(8px);
-    transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); }
-  html.js .sc-intro > .i-rest { transition-delay: .18s; }
-  html.js .sc-intro.on > * { opacity: 1; transform: none; filter: none; }
-  html.js .sc-intro.on > .i-big { transform: none; }
+/* ── 5. say hi ── */
+.end { padding: clamp(80px, 11vw, 180px) var(--pad) 0; }
+.end-in { position: relative; display: grid; justify-items: center; align-content: center; min-height: min(82vh, 820px); padding: clamp(56px, 8vw, 120px) 24px; border-radius: var(--r-panel); overflow: hidden; background: var(--bloom); text-align: center; }
+.end-h { font: 600 clamp(88px, min(21vw, 38vh), 400px)/1.16 var(--f-sans); letter-spacing: -.07em; margin-top: -.14em; }
+.end-sub { margin-top: clamp(4px, .6vw, 10px); font: 400 clamp(20px, 2vw, 30px)/1.25 var(--f-sans); letter-spacing: -.022em; }
+.end-row { display: flex; align-items: center; justify-content: center; gap: 14px 18px; flex-wrap: wrap; margin-top: clamp(26px, 3vw, 44px); }
+.end .pill.ghost { background: rgba(251,246,240,.55); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75); }
+.ftr { position: relative; z-index: 2; }
 
-  html.js .bento { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
-  html.js .bt { position: absolute; left: 0; top: 0; aspect-ratio: auto; pointer-events: auto; visibility: hidden; }
-  html.js .bt-face, html.js .bt-type .bt-face, html.js .bt-box .bt-face { background: transparent; }
-  html.js .bt-face .ph { display: none; }
-  html.js .bt .mock, html.js .bt .bt-word, html.js .bt .qbox, html.js .bt .bt-cap { opacity: var(--ok, 0); }
-
-  html.js .sc-cta { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 var(--gutter); }
-  html.js .sc-cta > * { will-change: transform, opacity; }
-  html.js .sc-cta .pill.ghost::after { background: rgba(251,246,240,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
-
-  html.js .prog { display: block; position: absolute; left: 50%; bottom: calc(var(--bar) + 16px); width: 88px; height: 4px; margin-left: -44px; border-radius: 4px;
-    background: rgba(30,26,29,.1); overflow: hidden; z-index: 6; }
-  html.js .prog i { position: absolute; inset: 0; border-radius: inherit; transform-origin: 0 50%; transform: scaleX(0);
-    background: linear-gradient(90deg, var(--apricot), var(--rose), var(--lilac)); }
-
-  @media (max-width: 760px) {
-    html.js .bt-cap { left: 12px; top: 10px; } html.js .bt-name { font-size: 14px; }
-  }
-}
-.lk-side { margin-top: 14px; color: var(--ink-2); max-width: 36ch; }
-.lk { margin-top: 28px; }
-.lk-island, .lk-btn, .lk-home, .lk-clock, .lk-empty { display: none; }
-.nt { display: block; text-decoration: none; color: var(--ink); background: var(--cream-3); border-radius: 22px; padding: 14px 16px; margin-top: 10px; max-width: 460px; }
-.nt-top { display: flex; align-items: center; gap: 10px; }
-.nt-ic { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--cream); display: grid; place-items: center; flex: none; }
-.nt-ic svg { width: 62%; height: auto; display: block; }
-.nt-app { font: 600 15px/1.2 var(--f-sans); letter-spacing: -.01em; }
-.nt-time { margin-left: auto; font: 400 13px/1 var(--f-sans); color: var(--muted); }
-.nt-msg { display: block; margin-top: 6px; font: 400 16px/1.35 var(--f-sans); letter-spacing: -.01em; text-wrap: pretty; }
-/* hero: the liquid fades up, the brand draws in. Opacity only, nothing filtered. */
-html.js .hero-media { transition: opacity 1.8s cubic-bezier(.22,.61,.36,1); }
-html.js .hero-media.on { opacity: 1; }
-.hero-mark { width: clamp(84px, 9.5vw, 150px); height: auto; overflow: visible; display: block; }
-.hero-word { position: relative; width: min(74vw, 980px); display: flex; flex-direction: column; align-items: center; }
-.hw-src { display: none; }
-.hw-row { display: block; width: 100%; height: auto; }
-.hw-r1, .hw-r2 { display: none; }
-html.js .hero-word { opacity: 0; transition: opacity .9s linear; }
-html.js .hero-word.on, html.no-motion .hero-word { opacity: 1; }
-html.js .hero-word:not(.done) .hw-row { visibility: hidden; }
-.hero-word > canvas { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
-.vprobe { padding: var(--sat) 0 var(--sab); box-sizing: content-box; }
-.hero-foot { left: var(--gx); right: var(--gx); }
-@media (max-width: 760px) {
-  /* phones: the mark grows and the word stacks, so the brand holds the screen instead of floating in it */
-  .hero-brand { gap: clamp(26px, 5vh, 46px); padding-bottom: 9vh; }
-  .hero-mark { width: clamp(112px, 33vw, 168px); }
-  .hero-word { width: min(calc(100vw - var(--gx) * 2 - 8px), 520px); }
-  .hw-all { display: none; } .hw-r1, .hw-r2 { display: block; }
-  .hw-r1 { width: 70.66%; transform: translateX(-.0587%); } .hw-r2 { margin-top: 9.18%; }   /* four lattice rows down, on the same columns */
-  .hero-line { font-size: clamp(27px, 7.6vw, 40px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.js .hero-foot { bottom: calc(var(--bar) + var(--sab) + clamp(22px, 4.4vh, 56px)); }
-  html.js .sc-title { left: var(--gx); top: calc(var(--hdr) + var(--sat) + 2vh); }
-  html.js .sc-cta { padding: 0 var(--gx); }
-  html.js .sc-cta .pill.ghost { background: rgba(251,246,240,.55); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75); }
-  html.js .bt-type .bt-word { width: min(78%, 620px); top: 58%; }
-}
-html.js .stage .liq, .stage .liq { opacity: 1; transition: none; }
-</style>
-<style>/* what I do: three words, one lit at a time */
-.do-list { margin-top: clamp(28px, 4vw, 56px); }
-.do-row { display: flex; align-items: baseline; justify-content: space-between; gap: clamp(20px, 4vw, 64px); padding: clamp(10px, 1.4vw, 20px) 0; border-top: 1px solid var(--line); }
-.do-row:last-child { border-bottom: 1px solid var(--line); }
-.do-name { font: 400 clamp(52px, min(10.4vw, 17vh), 176px)/1 var(--f-sans); letter-spacing: -.052em; }
-.do-what { font: 400 clamp(16px, 1.45vw, 22px)/1.4 var(--f-sans); letter-spacing: -.014em; color: var(--ink-2); max-width: 26ch; text-wrap: pretty; text-align: right; }
-@media (max-width: 760px) { .do-row { flex-direction: column; gap: 6px; } .do-what { text-align: left; max-width: 32ch; } .do-name { font-size: clamp(48px, min(17vw, 11.5vh), 96px); } }
-@media (prefers-reduced-motion: no-preference) {
-  html.js .sc-do { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--hdr) + 7vh) var(--gx) 5vh; }
-  html.js .do-list { margin: 0; }
-  html.js .do-row { will-change: transform, opacity; }
-  html.js .do-what { will-change: opacity; }
-}
-</style>
-<style>/* ═══ hero v4: the mark becomes a pill, the pill becomes the page, and the portrait draws itself in dots ═══ */
-:root { --hm: 12px; --hr: 34px; }
-@media (max-width: 760px), (max-aspect-ratio: 82/100) { :root { --hm: 8px; --hr: 26px; } }
-.hlock { position: fixed; left: 0; top: 0; z-index: 110; color: var(--ink); transform-origin: 0 0; pointer-events: none; opacity: 0; will-change: transform; }
-.hlock svg { display: block; overflow: visible; }
-.hero-media, .hero-brand.hd { clip-path: inset(var(--hm) round var(--hr)); }
-.hero-brand.hd { display: block; padding: 0; gap: 0; }
-.hd-dots { position: absolute; left: var(--hm); top: var(--hm); display: block; }
-.hero-foot.hc { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; left: calc(var(--hm) + clamp(22px, 3.2vw, 52px)); right: calc(var(--hm) + clamp(22px, 3.2vw, 52px)); top: auto; bottom: calc(var(--hm) + clamp(26px, 5.4vh, 60px)); transform: none; max-width: none; pointer-events: none; }
-.hero-foot.hc a { pointer-events: auto; }
-.hc-name { font: 400 clamp(52px, 7.4vw, 136px)/.88 var(--f-sans); letter-spacing: -.058em; margin: 0; }
-.hc-name span { display: block; width: fit-content; }
-.hc-job { width: auto; padding-bottom: .5vw; }
-.hc-title { font: 400 clamp(20px, 1.8vw, 30px)/1.2 var(--f-sans); letter-spacing: -.022em; margin: 0; white-space: nowrap; }
-.hc-role { font: 500 clamp(14px, 1.05vw, 16px)/1.3 var(--f-sans); letter-spacing: -.004em; color: var(--ink-2); }
-.hc-what { font: 400 clamp(19px, 1.65vw, 27px)/1.28 var(--f-sans); letter-spacing: -.022em; margin-top: 12px; text-wrap: pretty; }
-.hc-eyebrow { font: 500 clamp(14px, 1.1vw, 17px)/1.3 var(--f-sans); letter-spacing: -.005em; color: var(--ink-2); }
-.hc-hl { font: 400 clamp(40px, 5.4vw, 92px)/.98 var(--f-sans); letter-spacing: -.048em; margin: 14px 0 0; text-wrap: balance; }
-.hc-sub { font: 400 clamp(16px, 1.3vw, 20px)/1.45 var(--f-sans); letter-spacing: -.012em; color: var(--ink-2); margin-top: 20px; max-width: 30ch; }
-.hc .rise { opacity: 0; transform: translate3d(0, 26px, 0); filter: blur(8px); transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); }
-.hc.on .rise { opacity: 1; transform: none; filter: none; }
-.hc.on .rise.d1 { transition-delay: .12s; } .hc.on .rise.d2 { transition-delay: .26s; }
-html.no-motion .hc .rise { opacity: 1; transform: none; filter: none; }
 @media (max-width: 760px), (max-aspect-ratio: 82/100) {
-  .hero-foot.hc { flex-direction: column; align-items: flex-start; gap: 14px; top: calc(var(--sat) + 90px); bottom: auto; left: calc(var(--hm) + 18px); right: calc(var(--hm) + 18px); }
-  .hc-name { font-size: clamp(46px, 14vw, 76px); }
-  .hc-job { width: auto; padding: 0; } .hc-title { font-size: 19px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.js .hero-media, html.js .hero-brand.hd { clip-path: inset(var(--hm) var(--hm) calc(var(--hm) + var(--bar)) var(--hm) round var(--hr)); }
-  html.js .hero-foot.hc { top: auto; bottom: calc(var(--bar) + var(--hm) + clamp(28px, 6vh, 68px)); }
-  @media (max-width: 760px), (max-aspect-ratio: 82/100) { html.js .hero-foot.hc { top: calc(var(--sat) + 92px); bottom: auto; } }
+  .hero-meta { top: var(--mt, 40vh); bottom: auto; font-size: 15px; }
+  .hl-pair { display: block; width: fit-content; } .hl-pair .hl { display: inline-block; }
+  .roll { margin-top: -.3em; }
+  .sv { height: auto; min-height: 0; }
+  .sv-in { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: calc(100svh - var(--sv-top) - 28px - var(--pad)); min-height: 520px; }
+  .sv-txt { padding: 24px 22px 6px; gap: 14px; }
+  .sv-t { font-size: clamp(46px, 14.5vw, 72px); }
+  .sv-lead { font-size: 17.5px; max-width: 28ch; }
+  .sv-more { height: 50px; margin-top: 14px; }
+  .bw { left: 9%; top: 9%; font-size: 6.6px; } .ph { left: 4%; width: 31%; }
+  .bk-card { top: 6%; } .bk-type { top: 2%; } .bk-sw { bottom: 9%; } .bk-icon { bottom: 7%; }
+  .lg-mark { width: 52%; margin-top: -12%; } .lg-sizes { bottom: 18px; }
+  .sh-grid { grid-template-columns: 1fr; } .sh-t { max-width: 11ch; }
+  .wk-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; } .wk-t { grid-column: 1; grid-row: 2; text-align: left; } .wk-a { grid-column: 2; grid-row: 1 / span 2; }
+  .mis-say { max-width: 22ch; }
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="vw" d="M22.211 37.684A11 11 0 1 1 0.211 37.684A11 11 0 1 1 22.211 37.684ZM52.531 37.684A11 11 0 1 1 30.531 37.684A11 11 0 1 1 52.531 37.684ZM67.69 63.942A11 11 0 1 1 45.69 63.942A11 11 0 1 1 67.69 63.942ZM128.329 63.942A11 11 0 1 1 106.329 63.942A11 11 0 1 1 128.329 63.942ZM158.648 63.942A11 11 0 1 1 136.648 63.942A11 11 0 1 1 158.648 63.942ZM249.606 63.942A11 11 0 1 1 227.606 63.942A11 11 0 1 1 249.606 63.942ZM310.245 63.942A11 11 0 1 1 288.245 63.942A11 11 0 1 1 310.245 63.942ZM340.564 63.942A11 11 0 1 1 318.564 63.942A11 11 0 1 1 340.564 63.942ZM401.203 63.942A11 11 0 1 1 379.203 63.942A11 11 0 1 1 401.203 63.942ZM461.842 63.942A11 11 0 1 1 439.842 63.942A11 11 0 1 1 461.842 63.942ZM492.161 63.942A11 11 0 1 1 470.161 63.942A11 11 0 1 1 492.161 63.942ZM219.287 63.942A11 11 0 1 1 197.287 63.942A11 11 0 1 1 219.287 63.942ZM37.371 63.942A11 11 0 1 1 15.371 63.942A11 11 0 1 1 37.371 63.942ZM82.85 37.684A11 11 0 1 1 60.85 37.684A11 11 0 1 1 82.85 37.684ZM98.01 63.942A11 11 0 1 1 76.01 63.942A11 11 0 1 1 98.01 63.942ZM143.489 37.684A11 11 0 1 1 121.489 37.684A11 11 0 1 1 143.489 37.684ZM113.169 37.684A11 11 0 1 1 91.169 37.684A11 11 0 1 1 113.169 37.684ZM173.808 37.684A11 11 0 1 1 151.808 37.684A11 11 0 1 1 173.808 37.684ZM279.926 63.942A11 11 0 1 1 257.926 63.942A11 11 0 1 1 279.926 63.942ZM204.127 37.684A11 11 0 1 1 182.127 37.684A11 11 0 1 1 204.127 37.684ZM325.405 37.684A11 11 0 1 1 303.405 37.684A11 11 0 1 1 325.405 37.684ZM264.766 37.684A11 11 0 1 1 242.766 37.684A11 11 0 1 1 264.766 37.684ZM370.884 63.942A11 11 0 1 1 348.884 63.942A11 11 0 1 1 370.884 63.942ZM188.968 63.942A11 11 0 1 1 166.968 63.942A11 11 0 1 1 188.968 63.942ZM340.564 11.427A11 11 0 1 1 318.564 11.427A11 11 0 1 1 340.564 11.427ZM355.724 37.684A11 11 0 1 1 333.724 37.684A11 11 0 1 1 355.724 37.684ZM416.363 37.684A11 11 0 1 1 394.363 37.684A11 11 0 1 1 416.363 37.684ZM431.522 63.942A11 11 0 1 1 409.522 63.942A11 11 0 1 1 431.522 63.942ZM295.085 37.684A11 11 0 1 1 273.085 37.684A11 11 0 1 1 295.085 37.684ZM386.043 37.684A11 11 0 1 1 364.043 37.684A11 11 0 1 1 386.043 37.684ZM477.001 37.684A11 11 0 1 1 455.001 37.684A11 11 0 1 1 477.001 37.684ZM446.682 37.684A11 11 0 1 1 424.682 37.684A11 11 0 1 1 446.682 37.684ZM507.321 37.684A11 11 0 1 1 485.321 37.684A11 11 0 1 1 507.321 37.684ZM522.481 63.942A11 11 0 1 1 500.481 63.942A11 11 0 1 1 522.481 63.942ZM461.842 11.427A11 11 0 1 1 439.842 11.427A11 11 0 1 1 461.842 11.427ZM537.64 37.684A11 11 0 1 1 515.64 37.684A11 11 0 1 1 537.64 37.684ZM21.921 40.194A11.151 11.151 0 0 0 29.553 53.412L15.661 61.433A11.151 11.151 0 0 0 8.029 48.214ZM53.508 53.412A11.151 11.151 0 0 0 61.14 40.194L75.032 48.214A11.151 11.151 0 0 0 67.4 61.433ZM64.218 55.921A11.151 11.151 0 0 0 79.482 55.921L79.482 71.962A11.151 11.151 0 0 0 64.218 71.962ZM114.147 53.412A11.151 11.151 0 0 0 121.779 40.194L135.671 48.214A11.151 11.151 0 0 0 128.039 61.433ZM144.466 53.412A11.151 11.151 0 0 0 152.098 40.194L165.99 48.214A11.151 11.151 0 0 0 158.358 61.433ZM246.134 55.921A11.151 11.151 0 0 0 261.398 55.921L261.398 71.962A11.151 11.151 0 0 0 246.134 71.962ZM296.063 53.412A11.151 11.151 0 0 0 303.695 40.194L317.587 48.214A11.151 11.151 0 0 0 309.955 61.433ZM337.092 55.921A11.151 11.151 0 0 0 352.356 55.921L352.356 71.962A11.151 11.151 0 0 0 337.092 71.962ZM387.021 53.412A11.151 11.151 0 0 0 394.653 40.194L408.545 48.214A11.151 11.151 0 0 0 400.913 61.433ZM397.731 55.921A11.151 11.151 0 0 0 412.994 55.921L412.994 71.962A11.151 11.151 0 0 0 397.731 71.962ZM447.66 53.412A11.151 11.151 0 0 0 455.292 40.194L469.183 48.214A11.151 11.151 0 0 0 461.552 61.433ZM477.979 53.412A11.151 11.151 0 0 0 485.611 40.194L499.503 48.214A11.151 11.151 0 0 0 491.871 61.433ZM488.689 55.921A11.151 11.151 0 0 0 503.952 55.921L503.952 71.962A11.151 11.151 0 0 0 488.689 71.962ZM79.378 29.664A11.151 11.151 0 0 0 94.641 29.664L94.641 45.705A11.151 11.151 0 0 0 79.378 45.705ZM83.828 53.412A11.151 11.151 0 0 0 91.459 40.194L105.351 48.214A11.151 11.151 0 0 0 97.72 61.433ZM170.336 29.664A11.151 11.151 0 0 0 185.599 29.664L185.599 45.705A11.151 11.151 0 0 0 170.336 45.705ZM258.216 61.433A11.151 11.151 0 0 0 250.584 48.214L264.476 40.194A11.151 11.151 0 0 0 272.108 53.412ZM196.309 48.214A11.151 11.151 0 0 0 188.678 61.433L174.786 53.412A11.151 11.151 0 0 0 182.417 40.194ZM311.223 27.155A11.151 11.151 0 0 0 318.854 13.936L332.746 21.957A11.151 11.151 0 0 0 325.115 35.175ZM321.933 29.664A11.151 11.151 0 0 0 337.196 29.664L337.196 45.705A11.151 11.151 0 0 0 321.933 45.705ZM261.294 29.664A11.151 11.151 0 0 0 276.557 29.664L276.557 45.705A11.151 11.151 0 0 0 261.294 45.705ZM356.702 53.412A11.151 11.151 0 0 0 364.333 40.194L378.225 48.214A11.151 11.151 0 0 0 370.594 61.433ZM412.891 29.664A11.151 11.151 0 0 0 428.154 29.664L428.154 45.705A11.151 11.151 0 0 0 412.891 45.705ZM417.341 53.412A11.151 11.151 0 0 0 424.972 40.194L438.864 48.214A11.151 11.151 0 0 0 431.232 61.433ZM432.5 27.155A11.151 11.151 0 0 0 440.132 13.936L454.024 21.957A11.151 11.151 0 0 0 446.392 35.175ZM503.849 29.664A11.151 11.151 0 0 0 519.112 29.664L519.112 45.705A11.151 11.151 0 0 0 503.849 45.705ZM508.299 53.412A11.151 11.151 0 0 0 515.93 40.194L529.822 48.214A11.151 11.151 0 0 0 522.19 61.433ZM67.639 55.482A2.5 2.5 0 0 0 69.491 58.689A11.151 11.151 0 0 1 67.15 57.903A11.151 11.151 0 0 1 67.639 55.482ZM256.125 58.689A2.5 2.5 0 0 0 257.977 55.482A11.151 11.151 0 0 1 258.466 57.903A11.151 11.151 0 0 1 256.125 58.689ZM401.152 55.482A2.5 2.5 0 0 0 403.004 58.689A11.151 11.151 0 0 1 400.663 57.903A11.151 11.151 0 0 1 401.152 55.482ZM492.11 55.482A2.5 2.5 0 0 0 493.962 58.689A11.151 11.151 0 0 1 491.621 57.903A11.151 11.151 0 0 1 492.11 55.482ZM89.369 42.937A11.151 11.151 0 0 1 91.71 43.723A11.151 11.151 0 0 1 91.22 46.144A2.5 2.5 0 0 0 89.369 42.937ZM180.327 42.937A11.151 11.151 0 0 1 182.668 43.723A11.151 11.151 0 0 1 182.178 46.144A2.5 2.5 0 0 0 180.327 42.937ZM264.715 46.144A11.151 11.151 0 0 1 264.226 43.723A11.151 11.151 0 0 1 266.567 42.937A2.5 2.5 0 0 0 264.715 46.144ZM325.354 29.225A2.5 2.5 0 0 0 327.205 32.432A11.151 11.151 0 0 1 324.864 31.646A11.151 11.151 0 0 1 325.354 29.225ZM422.881 42.937A11.151 11.151 0 0 1 425.222 43.723A11.151 11.151 0 0 1 424.733 46.144A2.5 2.5 0 0 0 422.881 42.937ZM513.84 42.937A11.151 11.151 0 0 1 516.181 43.723A11.151 11.151 0 0 1 515.691 46.144A2.5 2.5 0 0 0 513.84 42.937Z"/></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wave" aria-hidden="true"></div>
-<div class="hlock" aria-hidden="true"><svg viewBox="0 0 644.2 82" width="644.2" height="82" fill="currentColor"><defs><clipPath id="hl-clip"><rect class="hl-rect" x="96" y="-10" width="0" height="102"/></clipPath></defs><g class="hl-mark" transform="translate(45 41) scale(.34)"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g><g clip-path="url(#hl-clip)"><g transform="translate(106 3)"><use href="#vw"/></g></g></svg></div>
-<header class="hdr"><div class="bar">
-  <a class="logo" href="index.html" aria-label="Voin.Studio, home"><svg viewBox="0 0 644.2 82" aria-hidden="true" fill="currentColor"><g class="mk" transform="translate(45 41) scale(.34)"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g><g transform="translate(106 3)"><use href="#vw"/></g></svg></a>
-  <nav class="nav" aria-label="Primary"><i class="nav-blob" aria-hidden="true"></i><a href="index.html" aria-current="page">Home</a><a href="stuff.html">Stuff</a><a href="say-hi.html">Say hi</a></nav>
-  <button class="menu-btn" aria-expanded="false" aria-controls="mm" aria-label="Open menu"><i><b></b><b></b></i></button>
-</div></header>
-<div class="mm" id="mm" aria-hidden="true">
-  <div class="mm-liq" aria-hidden="true"><canvas></canvas></div>
-  <svg class="mm-veil" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="mm-m" maskUnits="userSpaceOnUse" x="0" y="0">
-    <rect class="mm-all" x="0" y="0" fill="#fff"/><path class="mm-w" fill="#000"/><path class="mm-w" fill="#000"/><path class="mm-w" fill="#000"/><circle class="mm-dot" fill="#000" r="0"/>
-  </mask></defs><rect class="mm-cream" x="0" y="0" fill="#FBF6F0" mask="url(#mm-m)"/></svg>
-  <button class="menu-btn mm-close" aria-label="Close menu"><i><b></b><b></b></i></button>
-  <ul><li><a href="index.html" aria-current="page"><span>Home</span></a></li><li><a href="stuff.html"><span>Stuff</span></a></li><li><a href="say-hi.html"><span>Say hi</span></a></li></ul>
-  <div class="mm-foot t-label"><a href="mailto:nikita@voin.studio">nikita@voin.studio</a><a href="https://instagram.com/ninjavoin" target="_blank" rel="noopener">Instagram</a></div>
-</div>
-<main id="main">
-
-<section class="stage" aria-label="Voin.Studio">
-  <div class="stage-pin">
-    <div class="vprobe" aria-hidden="true"></div>
-
-    <div class="hero-media"><div class="liq"><canvas id="liquid" aria-hidden="true"></canvas></div></div>
-
-    <svg class="veil" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>
-      <mask id="veil-m" maskUnits="userSpaceOnUse" x="0" y="0">
-        <rect class="v-all" x="0" y="0" fill="#fff"/>
-        <path class="v-letters" fill="#000" d="M168 0L88 0L88-745L168-745L168 0ZM478 0L403 0L403-536L478-536L478-471Q499-502 532-522L532-522Q575-548 627-548L627-548Q689-548 739-513L739-513Q778-486 799-446L799-446Q820-490 859-516L859-516Q908-548 968-548L968-548Q1022-548 1067.5-522Q1113-496 1140.5-450.5Q1168-405 1168-348L1168-348L1168 0L1093 0L1093-319Q1093-368 1075.5-402Q1058-436 1028-454.5Q998-473 959-473L959-473Q921-473 890-454.5Q859-436 841-401.5Q823-367 823-319L823-319L823 0L748 0L748-319Q748-368 730.5-402Q713-436 683-454.5Q653-473 614-473Q575-473 544.5-454.5Q514-436 496-401.5Q478-367 478-319L478-319L478 0ZM1416 12L1416 12Q1365 12 1325-7.5Q1285-27 1262-61Q1239-95 1239-139L1239-139Q1239-181 1257-215.5Q1275-250 1313-274Q1351-298 1410-308L1410-308L1604-340L1604-368Q1604-416 1569-446Q1534-476 1478-476L1478-476Q1429-476 1392-451.5Q1355-427 1337-388L1337-388L1269-425Q1284-459 1316.5-487Q1349-515 1391-531.5Q1433-548 1478-548L1478-548Q1537-548 1582.5-525Q1628-502 1653.5-461.5Q1679-421 1679-368L1679-368L1679 0L1604 0L1604-77Q1591-58 1572-42L1572-42Q1542-17 1502.5-2.5Q1463 12 1416 12ZM1604-232L1604-272L1428-243Q1370-233 1344.5-206Q1319-179 1319-142L1319-142Q1319-106 1347.5-81Q1376-56 1421-56L1421-56Q1476-56 1517-79.5Q1558-103 1581-143Q1604-183 1604-232L1604-232ZM1858 0L1783 0L1783-757L1858-757L1858-264L2127-536L2224-536L2014-321L2243 0L2153 0L1960-266L1858-161L1858 0ZM2515 12L2515 12Q2440 12 2379.5-24.5Q2319-61 2284-125Q2249-189 2249-270Q2249-351 2283-413.5Q2317-476 2375.5-512Q2434-548 2507-548L2507-548Q2565-548 2610.5-526.5Q2656-505 2688-468.5Q2720-432 2737-386.5Q2754-341 2754-293L2754-293Q2754-283 2753-270.5Q2752-258 2750-245L2750-245L2328-245Q2329-196 2350-158L2350-158Q2375-110 2419.5-84Q2464-58 2515-58L2515-58Q2574-58 2614-86Q2654-114 2679-156L2679-156L2743-122Q2727-86 2694-55.5Q2661-25 2615.5-6.5Q2570 12 2515 12ZM2329-315L2329-315L2674-315Q2674-352 2659-384L2659-384Q2637-427 2597-452.5Q2557-478 2507-478Q2457-478 2414.5-452Q2372-426 2348-380L2348-380Q2333-351 2329-315ZM3142 12L3142 12Q3065 12 3007-27Q2949-66 2923-133L2923-133L2986-163Q3009-114 3050.5-85Q3092-56 3142-56L3142-56Q3190-56 3223-79.5Q3256-103 3256-141L3256-141Q3256-169 3240-185.5Q3224-202 3203-211Q3182-220 3166-224L3166-224L3089-246Q3015-267 2982-305Q2949-343 2949-393L2949-393Q2949-440 2973-475Q2997-510 3038-529Q3079-548 3129-548L3129-548Q3197-548 3252.5-512.5Q3308-477 3331-414L3331-414L3267-384Q3247-429 3209.5-454.5Q3172-480 3126-480L3126-480Q3081-480 3054-457Q3027-434 3027-399L3027-399Q3027-372 3041-356Q3055-340 3073.5-332Q3092-324 3106-320L3106-320L3195-294Q3260-275 3296.5-235Q3333-195 3333-141L3333-141Q3333-97 3308.5-62Q3284-27 3241-7.5Q3198 12 3142 12ZM3620 6L3620 6Q3548 6 3509-36Q3470-78 3470-156L3470-156L3470-461L3371-461L3371-536L3396-536Q3430-536 3450-558.5Q3470-581 3470-615L3470-615L3470-660L3545-660L3545-536L3663-536L3663-461L3545-461L3545-156Q3545-129 3553-108.5Q3561-88 3580.5-76Q3600-64 3633-64L3633-64Q3641-64 3652-65Q3663-66 3671-67L3671-67L3671 0Q3659 3 3644 4.5Q3629 6 3620 6ZM3943 12L3943 12Q3887 12 3841-14.5Q3795-41 3768.5-88.5Q3742-136 3742-198L3742-198L3742-536L3817-536L3817-207Q3817-164 3834.5-131.5Q3852-99 3883.5-81Q3915-63 3956-63Q3997-63 4029-81.5Q4061-100 4079-134.5Q4097-169 4097-217L4097-217L4097-536L4172-536L4172 0L4097 0L4097-66Q4079-37 4049-18L4049-18Q4003 12 3943 12ZM4406 0L4331 0L4331-461L4224-461L4224-536L4331-536L4331-584Q4331-640 4356-678.5Q4381-717 4422-737Q4463-757 4510-757L4510-757Q4520-757 4533-755.5Q4546-754 4554-752L4554-752L4554-684Q4547-686 4535-686.5Q4523-687 4518-687L4518-687Q4470-687 4438-664Q4406-641 4406-584L4406-584L4406-536L4714-536L4714-584Q4714-640 4739-678.5Q4764-717 4805-737Q4846-757 4893-757L4893-757Q4903-757 4916-755.5Q4929-754 4937-752L4937-752L4937-684Q4930-686 4918-686.5Q4906-687 4901-687L4901-687Q4853-687 4821-664Q4789-641 4789-584L4789-584L4789-536L4920-536L4920-461L4789-461L4789 0L4714 0L4714-461L4406-461L4406 0ZM5078 0L4998 0L4998-110L5078-110L5078 0Z"/>
-        <g class="v-wins"><rect fill="#000" width="0" height="0"/><rect fill="#000" width="0" height="0"/><rect fill="#000" width="0" height="0"/><rect fill="#000" width="0" height="0"/><rect fill="#000" width="0" height="0"/></g>
-        <rect class="v-end" fill="#000" width="0" height="0"/>
-      </mask></defs>
-      <rect class="v-cream" x="0" y="0" fill="#FBF6F0" mask="url(#veil-m)"/>
-    </svg>
-
-    <div class="hero-brand hd" aria-hidden="true"><canvas class="hd-dots"></canvas></div>
-    <div class="hero-foot hc">
-      <h1 class="hc-name rise"><span>Nikita</span> <span>Rozumnyi</span></h1>
-      <p class="hc-job hc-title rise d1">Creative Director</p>
-    </div>
-
-    <div class="sc sc-intro">
-      <p class="i-hi">I'm NinjaVoin.</p>
-      <p class="i-big" aria-label="I make stuff.">I make stuff.</p>
-      <p class="i-rest">Website design, logos and branding. Designed and built by one person, start to finish.</p>
-    </div>
-
-    <div class="sc sc-work">
-      <h2 class="sc-title">Stuff I've made.</h2>
-      <div class="bento">
-<a class="bt" href="madison-and-park.html" data-cursor="view" data-cursor-label="Open"><span class="bt-face" style="--ph:radial-gradient(70% 90% at 16% 16%,#FFD27A 0,transparent 62%),radial-gradient(80% 90% at 90% 10%,#F48FB6 0,transparent 62%),radial-gradient(90% 90% at 70% 108%,#B7A2F4 0,transparent 62%),linear-gradient(160deg,#FFB48A,#FF8C7A)"><span class="ph"></span></span><span class="bt-cap"><span class="bt-name">Madison and Park</span><span class="bt-what">Website for catering and events</span></span></a>
-<a class="bt" href="greenwich-and-delancey.html" data-cursor="view" data-cursor-label="Open"><span class="bt-face" style="--ph:radial-gradient(80% 80% at 82% 18%,#FFD27A 0,transparent 60%),radial-gradient(70% 90% at 8% 92%,#F48FB6 0,transparent 62%),linear-gradient(200deg,#FF8C7A,#FFB48A)"><span class="ph"></span></span><span class="bt-cap"><span class="bt-name">Greenwich and Delancey</span><span class="bt-what">Website for a New York restaurant</span></span></a>
-<a class="bt" href="lox-new-york.html" data-cursor="view" data-cursor-label="Open"><span class="bt-face" style="--ph:radial-gradient(80% 90% at 14% 14%,#FFD27A 0,transparent 60%),radial-gradient(80% 80% at 92% 84%,#F48FB6 0,transparent 60%),linear-gradient(170deg,#B7A2F4,#FFB48A)"><span class="ph"></span></span><span class="bt-cap"><span class="bt-name">LOX New York</span><span class="bt-what">Website for museum restaurants</span></span></a>
-<a class="bt" href="rinne.html" data-cursor="view" data-cursor-label="Open"><span class="bt-face" style="--ph:radial-gradient(80% 80% at 18% 18%,#FFB48A 0,transparent 62%),radial-gradient(80% 90% at 86% 92%,#B7A2F4 0,transparent 60%),linear-gradient(160deg,#F48FB6,#FFD27A)"><span class="ph"></span></span><span class="bt-cap"><span class="bt-name">Rinne</span><span class="bt-what">Logo, branding and website</span></span></a>
-<a class="bt bt-type" href="voin-typeface.html" data-cursor="view" data-cursor-label="Open"><span class="bt-face"><span class="bt-word"><svg viewBox="0 0 538.2 76.5" aria-hidden="true" fill="currentColor"><use href="#vw"/></svg></span></span><span class="bt-cap"><span class="bt-name">Voin typeface</span><span class="bt-what">Drawn from the logo, dot by dot</span></span></a>
-</div>
-</div>
-<div class="sc sc-do">
-      <h2 class="sc-title do-title">What I do.</h2>
-      <ul class="do-list">
-        <li class="do-row"><span class="do-name">Websites</span><span class="do-what">Designed and built by the same hands, so nothing gets lost in between.</span></li>
-        <li class="do-row"><span class="do-name">Logos</span><span class="do-what">Marks drawn from scratch and made to hold up at any size.</span></li>
-        <li class="do-row"><span class="do-name">Branding</span><span class="do-what">Type, color and voice that read as one thing, everywhere.</span></li>
-      </ul>
-    </div>
-<div class="sc sc-cta">
-      <h2 class="cta-line">Say hi. Bring an idea, or don't.</h2>
-      <div class="cta-row">
-        <a class="pill" href="say-hi.html">Say hi</a>
-        <a class="pill ghost" href="mailto:nikita@voin.studio">nikita@voin.studio</a>
-      </div>
-    </div>
-
-    <div class="prog" aria-hidden="true"><i></i></div>
+<div class="veil" aria-hidden="true"><svg class="veil-logo" viewBox="0 0 644.2 82" fill="currentColor"><defs><clipPath id="veil-c" class="veil-clip"><rect x="96" y="-10" width="0" height="102"/></clipPath></defs><g class="mk" transform="translate(45 41) scale(.34)"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g><g clip-path="url(#veil-c)"><g transform="translate(106 3)"><use href="#vw"/></g></g></svg></div>
+<div class="scrim" aria-hidden="true"></div>
+<header class="isl">
+  <div class="isl-bar">
+    <a class="logo" href="index.html" aria-label="Voin.Studio, home"><span class="isl-logo-clip"><svg viewBox="0 0 644.2 82" aria-hidden="true" fill="currentColor"><g class="mk" transform="translate(45 41) scale(.34)"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g><g transform="translate(106 3)"><use href="#vw"/></g></svg></span></a>
+    <button class="isl-btn" type="button" aria-expanded="false" aria-controls="isl-menu" aria-label="Open menu"><span class="isl-btn-t" aria-hidden="true"><span>Menu</span><span>Close</span></span><i aria-hidden="true"><b></b><b></b></i></button>
   </div>
+  <nav class="isl-menu" id="isl-menu" aria-label="Primary">
+    <a class="isl-link" style="--i:0" href="index.html" aria-current="page">Home<small>You are here</small></a><a class="isl-link" style="--i:1" href="stuff.html">Stuff<small>Selected work</small></a><a class="isl-link" style="--i:2" href="say-hi.html">Say hi<small>Start a project</small></a>
+    <div class="isl-foot"><a href="mailto:nikita@voin.studio">nikita@voin.studio</a><a href="https://instagram.com/ninjavoin" target="_blank" rel="noopener">Instagram</a></div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" aria-label="Voin.Studio">
+  <div class="hero-in">
+    <div class="hero-bg" aria-hidden="true"><canvas id="liquid"></canvas></div>
+    <h1 class="hero-h"><span class="hl" style="--i:0">Brand &amp;</span> <span class="hl-pair"><span class="hl" style="--i:1">Web</span> <span class="hl" style="--i:2">Design</span></span> <span class="hl" style="--i:3">Studio</span></h1>
+    <canvas class="hero-dots" aria-hidden="true"></canvas>
+    <p class="hero-meta">NinjaVoin, Creative Director. New York.</p>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
 </section>
+<div class="page">
+  <section class="mis" aria-labelledby="mis-h"><div class="mis-pin">
+    <p class="mis-hi">Hi, I&#x27;m NinjaVoin.</p>
+    <h2 class="mis-h" id="mis-h" aria-label="I make stuff: websites, brands and logos."><span class="mis-i" aria-hidden="true">I make</span><span class="roll" aria-hidden="true"><span class="roll-in"><span>stuff.</span><span>websites.</span><span>brands.</span><span>logos.</span><span>stuff.</span></span></span></h2>
+    <p class="mis-say">Voin.Studio is a one-person brand and web design studio in New York. I design the brand, draw the logo and build the website myself, so everything you put out feels like one idea.</p>
+  </div></section>
+
+  <section class="show" aria-labelledby="show-h">
+    <div class="show-head wrap"><h2 class="sec-h rv" id="show-h">What I make.</h2><p class="sec-lead rv" style="--d:120ms">Three things, one person. Open a card for the full story.</p></div>
+    <div class="sv-stack">
+    <article class="sv sv-web" style="--n:0"><div class="sv-in">
+      <div class="sv-txt"><div><p class="sv-n">01</p><h3 class="sv-t">Websites</h3></div><div><p class="sv-lead">Designed and built by the same hands, so nothing gets lost in between.</p><button class="sv-more" type="button" aria-haspopup="dialog" aria-controls="sheet" data-sheet="web">Read more<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></i></button></div></div>
+      <div class="sv-vis" aria-hidden="true"><div class="bw"><div class="bw-bar"><span class="bw-url">voin.studio</span></div><div class="bw-page"><div class="mini-hero"><span class="mini-nav"><svg viewBox="0 0 538.2 76.5" aria-hidden="true" fill="currentColor"><use href="#vw"/></svg></span><p class="mini-h">Brand &amp;<br>Web<br>Design<br>Studio</p></div>
+<div class="mini-sec"><p>I make stuff.</p></div>
+<div class="mini-cards"><i></i><i></i><i></i></div>
+<div class="mini-list"><p>Madison and Park <span>Website</span></p><p>LOX New York <span>Website</span></p><p>Rinne <span>Branding</span></p></div>
+<div class="mini-end">Say hi.</div></div></div><div class="ph"><div class="ph-page"><div class="mini-hero"><span class="mini-nav"><svg viewBox="0 0 538.2 76.5" aria-hidden="true" fill="currentColor"><use href="#vw"/></svg></span><p class="mini-h">Brand &amp;<br>Web Design<br>Studio</p></div>
+<div class="mini-sec"><p>I make stuff.</p></div>
+<div class="mini-cards"><i></i><i></i><i></i></div>
+<div class="mini-list"><p>Madison and Park <span>Website</span></p><p>LOX New York <span>Website</span></p><p>Rinne <span>Branding</span></p></div>
+<div class="mini-end">Say hi.</div></div></div></div>
+    </div></article>
+    <article class="sv sv-brand" style="--n:1"><div class="sv-in">
+      <div class="sv-txt"><div><p class="sv-n">02</p><h3 class="sv-t">Branding</h3></div><div><p class="sv-lead">Color, type and voice that read as one idea, everywhere you show up.</p><button class="sv-more" type="button" aria-haspopup="dialog" aria-controls="sheet" data-sheet="brand">Read more<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></i></button></div></div>
+      <div class="sv-vis" aria-hidden="true"><div class="bk">
+  <div class="bk-card" style="--i:0"><svg viewBox="0 0 538.2 76.5" aria-hidden="true" fill="currentColor"><use href="#vw"/></svg><p>NinjaVoin<br>Creative Director<br>nikita@voin.studio</p></div>
+  <div class="bk-type" style="--i:1"><b>Aa</b><span>Plus Jakarta Sans<br>Regular, Medium, Semibold</span></div>
+  <div class="bk-sw" style="--i:2"><i style="background:#FBF6F0">#FBF6F0</i><i style="background:#FFB48A">#FFB48A</i><i style="background:#F48FB6">#F48FB6</i><i style="background:#B7A2F4">#B7A2F4</i><i style="background:#1E1A1D;color:#FBF6F0">#1E1A1D</i></div>
+  <div class="bk-icon" style="--i:3"><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg></div>
+</div></div>
+    </div></article>
+    <article class="sv sv-logo" style="--n:2"><div class="sv-in">
+      <div class="sv-txt"><div><p class="sv-n">03</p><h3 class="sv-t">Logos</h3></div><div><p class="sv-lead">Marks drawn from scratch on a grid, and made to hold up at any size.</p><button class="sv-more" type="button" aria-haspopup="dialog" aria-controls="sheet" data-sheet="logo">Read more<i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></i></button></div></div>
+      <div class="sv-vis" aria-hidden="true"><div class="lg"><svg class="lg-mark" viewBox="-130 -118 260 236" fill="currentColor"><g class="lg-outer"><circle r="126"/><line x1="-150" y1="0" x2="150" y2="0"/><line x1="0" y1="-136" x2="0" y2="136"/></g><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g><g class="lg-guides"><line x1="-90.4" y1="0" x2="-45.6" y2="79.2"/><circle cx="-90.4" cy="0" r="30.4"/><circle cx="-45.6" cy="79.2" r="30.4"/><line x1="-45.8" y1="-79.4" x2="0" y2="0"/><circle cx="-45.8" cy="-79.4" r="30.4"/><circle cx="0" cy="0" r="30.4"/><line x1="91.4" y1="0" x2="45.6" y2="79.1"/><circle cx="91.4" cy="0" r="30.4"/><circle cx="45.6" cy="79.1" r="30.4"/><circle cx="45.6" cy="-79.2" r="30.4"/></g><g class="lg-pts"><circle cx="-90.4" cy="0" r="2.2"/><circle cx="-45.8" cy="-79.4" r="2.2"/><circle cx="91.4" cy="0" r="2.2"/><circle cx="-45.6" cy="79.2" r="2.2"/><circle cx="0" cy="0" r="2.2"/><circle cx="45.6" cy="79.1" r="2.2"/><circle cx="45.6" cy="-79.2" r="2.2"/></g></svg><div class="lg-sizes"><span><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor" width="64"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg>64 px</span><span><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor" width="32"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg>32 px</span><span><svg viewBox="-124 -112 248 224" aria-hidden="true" fill="currentColor" width="16"><g class="mk"><path d="M-42.59 109.47C-37.04 108.87 -31.86 106.83 -27.3 103.45C-25.83 102.36 -23.18 99.79 -21.99 98.29C-17.6 92.77 -15.26 86.1 -15.26 79.11C-15.26 74.2 -16.36 69.69 -18.64 65.24C-20.32 61.96 -22.4 59.35 -25.6 56.53C-28.22 54.22 -30.47 52.57 -36.88 48.25C-43.15 44.04 -44.31 43.22 -46.13 41.8C-53.95 35.7 -57.07 30.8 -58.78 21.98C-59.41 18.72 -59.63 16.59 -60.2 8.12C-60.76 -0.19 -60.97 -2.16 -61.69 -5.81C-63.02 -12.55 -65.59 -17.36 -70.31 -21.92C-72.72 -24.25 -75.03 -25.89 -77.9 -27.3C-82.19 -29.4 -86.6 -30.42 -91.42 -30.42C-96.24 -30.42 -100.19 -29.52 -104.55 -27.43C-112.79 -23.48 -118.67 -16.31 -120.91 -7.44C-121.55 -4.89 -121.8 -2.81 -121.8 0.07C-121.8 3.63 -121.39 6.23 -120.32 9.52C-118.71 14.45 -116.14 18.38 -112.03 22.16C-109.31 24.66 -106.87 26.46 -99.31 31.54C-91.96 36.47 -89.71 38.16 -86.88 40.88C-81.1 46.45 -78.77 51.78 -77.57 62.23C-77.49 62.92 -77.2 66.7 -76.93 70.63C-76.25 80.45 -75.87 83.47 -74.82 87.5C-73.13 93.94 -69.44 99.4 -64.01 103.5C-59.57 106.84 -53.84 109.05 -48.37 109.52C-47.06 109.64 -43.85 109.61 -42.59 109.47ZM50.4 109.27C59.31 107.78 66.96 102.71 71.58 95.24C73.51 92.12 74.6 89.18 75.45 84.79C76.19 81.02 76.37 79.32 77 69.93C77.45 63.45 77.68 61.03 78.13 58.38C79.38 51.06 81.45 46.56 85.58 42.19C88.42 39.18 91.66 36.68 99.68 31.29C102.64 29.3 105.64 27.26 106.33 26.76C111.35 23.15 114.76 19.88 116.99 16.52C119.08 13.38 120.59 9.6 121.36 5.58C122.95 -2.66 120.85 -11.56 115.71 -18.41C114.62 -19.86 112.09 -22.47 110.67 -23.61C101.23 -31.2 88.53 -32.58 77.79 -27.21C72.98 -24.8 68.98 -21.26 66.04 -16.8C63.84 -13.47 62.53 -10.06 61.61 -5.32C60.98 -2.04 60.77 0.07 60.2 8.54C59.65 16.66 59.43 18.78 58.79 22.12C57.51 28.76 55.43 32.96 51.28 37.26C48.3 40.34 45.74 42.31 37.43 47.9C27.91 54.29 24.85 56.76 21.71 60.55C17.85 65.22 15.53 71.57 15.3 78.12C14.82 92.14 23.91 104.61 37.47 108.49C38.74 108.86 41.44 109.37 42.91 109.53C44.13 109.66 49.11 109.49 50.4 109.27ZM4.19 30.16C10.5 29.32 16.49 26.4 21.12 21.92C25.3 17.86 28.06 13.16 29.47 7.64C30.76 2.62 30.78 -2.68 29.54 -7.51C28.57 -11.27 26.87 -14.87 24.74 -17.71C21.7 -21.75 18.36 -24.51 8.27 -31.29C0.01 -36.85 -2.89 -39.08 -5.72 -42.08C-9.97 -46.57 -12.03 -51.01 -13.29 -58.38C-13.73 -60.95 -13.98 -63.59 -14.49 -71C-14.99 -78.24 -15.23 -80.73 -15.69 -83.44C-16.92 -90.63 -19.29 -95.62 -23.66 -100.16C-28.42 -105.1 -34.21 -108.13 -41.15 -109.3C-43.45 -109.69 -48.33 -109.65 -50.73 -109.22C-57.2 -108.07 -62.65 -105.24 -67.21 -100.67C-69.93 -97.94 -71.94 -95.06 -73.41 -91.77C-77.16 -83.37 -77.04 -74.04 -73.08 -65.87C-70.86 -61.27 -67.65 -57.69 -61.98 -53.43C-60.81 -52.56 -57.2 -50.06 -53.97 -47.89C-45.66 -42.3 -43.09 -40.32 -40.11 -37.22C-35.97 -32.92 -33.91 -28.77 -32.63 -22.12C-31.99 -18.79 -31.77 -16.62 -31.22 -8.61C-30.72 -1.18 -30.6 0.11 -30.17 3.03C-29.74 5.91 -29.24 8.17 -28.54 10.29C-26.21 17.4 -20.72 23.65 -13.72 27.16C-8.05 30 -2.11 30.99 4.19 30.16ZM48.93 -48.87C54.54 -49.5 59.97 -51.7 64.47 -55.14C65.68 -56.07 67.92 -58.25 69.11 -59.68C72.52 -63.76 74.79 -68.68 75.76 -74.13C76.19 -76.57 76.23 -81.55 75.83 -83.91C74.97 -89.05 72.71 -94.19 69.57 -98.14C66.91 -101.5 63.03 -104.59 59.15 -106.47C56.26 -107.87 53.47 -108.76 50.4 -109.27C48.54 -109.58 44.65 -109.69 42.77 -109.49C32.12 -108.35 23.07 -102.08 18.41 -92.6C15.12 -85.91 14.39 -78.16 16.38 -70.99C19.28 -60.56 27.51 -52.48 38.07 -49.71C39.48 -49.34 41.55 -48.96 42.98 -48.82C44.09 -48.7 47.76 -48.73 48.93 -48.87Z"/></g></svg>16 px</span></div></div></div>
+    </div></article>
+    </div>
+  </section>
+
+  <section class="wk" aria-labelledby="wk-h">
+    <div class="wk-head wrap"><h2 class="sec-h rv" id="wk-h">Stuff I made.</h2><a class="wk-all rv" style="--d:120ms" href="stuff.html">See all of it</a></div>
+    <div class="wk-list"><a class="wk-row" href="madison-and-park.html"><span class="wk-n">Madison and Park</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="greenwich-and-delancey.html"><span class="wk-n">Greenwich and Delancey</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="lox-new-york.html"><span class="wk-n">LOX New York</span><span class="wk-t">Website design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="rinne.html"><span class="wk-n">Rinne</span><span class="wk-t">Logo, branding, website</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wk-row" href="voin-typeface.html"><span class="wk-n">Voin typeface</span><span class="wk-t">Type design</span><span class="wk-a" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </section>
+
+  <section class="end" aria-labelledby="end-h"><div class="end-in">
+    <h2 class="end-h rv" id="end-h">Say hi.</h2>
+    <p class="end-sub rv" style="--d:100ms">Bring an idea, or don&#x27;t.</p>
+    <div class="end-row rv" style="--d:200ms"><a class="pill" href="say-hi.html">Start a project</a><a class="pill ghost" href="mailto:nikita@voin.studio" data-nowave>nikita@voin.studio</a></div>
+  </div></section>
+</div>
 </main>
+<div class="scrim sheet-scrim" aria-hidden="true"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden>
+  <button class="orb sheet-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="sheet-scroll" data-lenis-prevent>
+    <div class="sheet-c" data-k="web" hidden>
+      <p class="sh-k">01&ensp;Websites</p>
+      <h2 class="sh-t" id="sh-web">Websites, designed and built by the same person.</h2>
+      <p class="sh-lead">Most sites are designed by one team and built by another, and things get lost on the way. I do both. I plan the pages, design every screen and write the code by hand, so what you approve is what goes live.</p>
+      <div class="sh-grid">
+        <div><h3>What you get</h3><ul class="sh-list"><li>A site designed around your content, not a template</li><li>Hand-written code, built to load fast</li><li>Layouts that hold up from phone to desktop</li><li>Motion that helps people follow the page</li></ul></div>
+        <div><h3>How it goes</h3><ol class="sh-steps"><li><b>Talk</b><span>What the site has to do, and for whom.</span></li><li><b>Design</b><span>Real pages you can click through.</span></li><li><b>Build</b><span>Coded, tested and launched.</span></li></ol></div>
+      </div>
+      <div class="sh-foot"><p class="sh-seen"><span>See it in</span><a href="madison-and-park.html">Madison and Park</a><a href="greenwich-and-delancey.html">Greenwich and Delancey</a><a href="lox-new-york.html">LOX New York</a></p><a class="sh-go" href="say-hi.html">Start a project<i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+    </div><div class="sheet-c" data-k="brand" hidden>
+      <p class="sh-k">02&ensp;Branding</p>
+      <h2 class="sh-t" id="sh-brand">Branding that reads as one idea.</h2>
+      <p class="sh-lead">A brand is everything people see before they meet you. I set the colors, the type and the tone of voice, then write down the rules so it stays consistent wherever it shows up.</p>
+      <div class="sh-grid">
+        <div><h3>What you get</h3><ul class="sh-list"><li>A color palette with clear roles</li><li>Typefaces and a type scale</li><li>A tone of voice, with examples</li><li>A short guide your whole team can follow</li></ul></div>
+        <div><h3>How it goes</h3><ol class="sh-steps"><li><b>Listen</b><span>Who you are, and who you are talking to.</span></li><li><b>Explore</b><span>A few directions, shown on real things.</span></li><li><b>Refine</b><span>One direction, finished and written down.</span></li></ol></div>
+      </div>
+      <div class="sh-foot"><p class="sh-seen"><span>See it in</span><a href="rinne.html">Rinne</a><a href="voin-typeface.html">Voin typeface</a></p><a class="sh-go" href="say-hi.html">Start a project<i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+    </div><div class="sheet-c" data-k="logo" hidden>
+      <p class="sh-k">03&ensp;Logos</p>
+      <h2 class="sh-t" id="sh-logo">Logos drawn from scratch.</h2>
+      <p class="sh-lead">A good mark is simple enough to remember and sturdy enough to shrink. Every logo starts on a grid, gets drawn by hand and is tested at the smallest size it will ever be used.</p>
+      <div class="sh-grid">
+        <div><h3>What you get</h3><ul class="sh-list"><li>A primary logo and a compact mark</li><li>One-color and reversed versions</li><li>Files for print, web and social</li><li>Simple rules for spacing and size</li></ul></div>
+        <div><h3>How it goes</h3><ol class="sh-steps"><li><b>Sketch</b><span>Many ideas, quickly.</span></li><li><b>Draw</b><span>The strongest few, built properly.</span></li><li><b>Test</b><span>Big, small, light and dark.</span></li></ol></div>
+      </div>
+      <div class="sh-foot"><p class="sh-seen"><span>See it in</span><a href="voin-typeface.html">Voin typeface</a><a href="rinne.html">Rinne</a></p><a class="sh-go" href="say-hi.html">Start a project<i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+    </div>
+  </div>
+</div>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
@@ -297,38 +348,39 @@ html.no-motion .hc .rise { opacity: 1; transform: none; filter: none; }
     <div class="ftr-base t-label"><span>&copy; 2026 Voin.Studio</span><span>Made by NinjaVoin.</span></div>
   </div>
 </footer>
-
-
-
-
-
-</body>
-</html>
+<script src="lenis.min.js"></script>
+<script src="site.js?v=5"></script>
 <script>/* the portrait as dots on a hexagonal lattice, the same grid the Voin letters sit on.
    Every other row shifts half a step and every dot lands on a whole device pixel, so the
    spacing is even at any screen density. The dots draw in from the face and hold still.
    Every so often the short clip plays once through the same dots (a blink, a breath, a
-   glance to camera and back) and settles on the frame it started from. Around the name and
-   the title the dots fade out, so the words never sit on top of the portrait. */
-function HeroDots(cv, stillSrc, clipSrc, avoid) {
-  var ctx = cv.getContext('2d'), img = new Image(), vid = null, REV = null, FADE = null, ACT = null, atlas = null, aw = 0, ah = 0;
+   glance to camera and back) and settles on the frame it started from.
+   The headline runs underneath: wherever a dot lands on a letter it turns cream, so the
+   words read straight through the portrait and the portrait reads straight through the words. */
+function HeroDots(cv, stillSrc, clipSrc, o2) {
+  o2 = o2 || {};
+  var ctx = cv.getContext('2d'), img = new Image(), vid = null, REV = null, ACT = null, atlas = null, aw = 0, ah = 0;
+  var CUR = null, LV = null, snap = true, settleUntil = 0, mask = null, tintA = 0, tintT = 0, active = true;
   var cols = 0, rows = 0, PX = 8, PY = 7, N = 24, dpr = 1, F = null, G = null, oc = null, o = null, LUT = new Float32Array(511);
   var t0 = 0, speed = 1, delay = 0, want = false, raf = 0, ready = false, seen = true, playing = false, nextAt = 0, clipOk = true;
   var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* where you sit in the clip's frame: top of the head, middle of the head, width of the shoulders */
   var HT = .147, HX = .56, HY = .36, BW = .84;
+  /* the clip's frame, fixed: the still and the clip are always drawn into this same shape */
+  var FW = 400, FH = 458;
   for (var q = 0; q < 511; q++) { var v = (.80 - q / 510) / (.80 - .08); LUT[q] = Math.pow(v < 0 ? 0 : v > 1 ? 1 : v, .68); }
   function hash(x, y) { var s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
 
+  function fit() {
+    var W = innerWidth, H = cv.parentNode.clientHeight || innerHeight, mob = W < 761 || W / H < .82, f = { w: W, h: H }, iw = FW, ih = FH, gs, ox;
+    if (mob) { gs = Math.min(f.w * 1.2 / (BW * iw), f.h * .6 / ((1 - HT) * ih)); ox = f.w * .5 - HX * iw * gs; }
+    else { gs = f.h * .88 / ((1 - HT) * ih); ox = (o2.headX ? o2.headX(f.w, f.h) : f.w * .715) - HX * iw * gs; }
+    return { m: 0, mob: mob, F: f, iw: iw, ih: ih, gs: gs, ox: ox, oy: f.h - ih * gs };
+  }
   function build() {
     if (!ready) return;
-    var m = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hm')) || 12;
-    var W = innerWidth, H = innerHeight, mob = W < 761 || W / H < .82; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    F = { w: W - 2 * m, h: H - 2 * m };
-    var iw = img.naturalWidth, ih = img.naturalHeight, gs, ox, oy;
-    if (mob) { gs = Math.min(F.w * 1.15 / (BW * iw), F.h * .62 / ((1 - HT) * ih)); ox = F.w * .5 - HX * iw * gs; }
-    else { gs = F.h * .87 / ((1 - HT) * ih); ox = F.w * .53 - HX * iw * gs; }
-    oy = F.h - ih * gs;
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var g = fit(), m = g.m, mob = g.mob, iw = g.iw, ih = g.ih, gs = g.gs, ox = g.ox, oy = g.oy; F = g.F;
     G = { iw: iw, ih: ih, gs: gs, ox: ox, oy: oy };
     PX = Math.max(4, Math.round((mob ? 6.4 : 7.4) * dpr)); if (PX % 2) PX++; PY = Math.round(PX * .866);
     var cw = PX / dpr, ch = PY / dpr; G.cw = cw; G.ch = ch;
@@ -339,24 +391,15 @@ function HeroDots(cv, stillSrc, clipSrc, avoid) {
     REV = new Float32Array(cols * rows);
     for (y = 0; y < rows; y++) for (x = 0; x < cols; x++) md = Math.max(md, Math.hypot((x - fx) * cw, (y - fy) * ch));
     for (y = 0; y < rows; y++) for (x = 0; x < cols; x++) REV[y * cols + x] = Math.hypot((x - fx) * cw, (y - fy) * ch) / md * 900 + hash(x, y) * 380;
-    /* a soft margin around the words; words in the lower half keep the space below them clear too */
-    FADE = new Float32Array(cols * rows); FADE.fill(1);
-    var rs = avoid ? avoid(m) : [], pad = mob ? 10 : 14, soft = mob ? 18 : 30;
-    rs.forEach(function (r) { if (r.b > F.h * .55) r.b = F.h + soft + pad; });
-    rs.forEach(function (r) {
-      for (y = 0; y < rows; y++) { var cy = y * ch + ch / 2; for (x = 0; x < cols; x++) {
-        var cx = x * cw + cw / 2 + ((y & 1) ? cw / 2 : 0);
-        var dx = Math.max(r.l - cx, 0, cx - r.r), dy = Math.max(r.t - cy, 0, cy - r.b), d = Math.sqrt(dx * dx + dy * dy) - pad;
-        var f = d <= 0 ? 0 : d >= soft ? 1 : d / soft; i = y * cols + x; if (f < FADE[i]) FADE[i] = f * f * (3 - 2 * f); } }
-    });
     /* only the cells over the picture can ever hold a dot */
     var x0 = Math.max(0, Math.floor(ox / cw) - 1), x1 = Math.min(cols - 1, Math.ceil((ox + iw * gs) / cw) + 1), y0 = Math.max(0, Math.floor(oy / ch) - 1), act = [];
-    for (y = y0; y < rows; y++) for (x = x0; x <= x1; x++) if (FADE[y * cols + x] > 0) act.push(y * cols + x);
-    ACT = new Uint32Array(act);
+    for (y = y0; y < rows; y++) for (x = x0; x <= x1; x++) act.push(y * cols + x);
+    ACT = new Uint32Array(act); CUR = new Float32Array(cols * rows); LV = new Int8Array(cols * rows); snap = true;
     cv.width = Math.round(F.w * dpr); cv.height = Math.round(F.h * dpr); cv.style.width = F.w + 'px'; cv.style.height = F.h + 'px';
     aw = Math.ceil(cw * 1.1 * dpr); if (aw % 2) aw++; ah = aw;
     atlas = document.createElement('canvas'); atlas.width = aw * N; atlas.height = ah; var a = atlas.getContext('2d'); a.fillStyle = '#1E1A1D';
     for (q = 1; q < N; q++) { a.beginPath(); a.arc(q * aw + aw / 2, ah / 2, Math.max(.55 * dpr, Math.sqrt(q / (N - 1)) * cw * .45 * dpr), 0, 6.2832); a.fill(); }
+    mask = o2.mask ? o2.mask(cv, dpr) : null;
   }
 
   function sample(src) {
@@ -368,22 +411,33 @@ function HeroDots(cv, stillSrc, clipSrc, avoid) {
   function paint(now, src) {
     if (!G) return false;
     var t = (now - t0 - delay) / (speed || 1), revealing = speed > 0 && t < 1700;
-    var d = sample(src), W2 = oc.width, tick = Math.floor(now / 90), hx = PX >> 1, hy = PY >> 1, i, x, y, v, lv, rv, j;
+    var k = playing ? .5 : .28, d = sample(src), W2 = oc.width, tick = Math.floor(now / 90), hx = PX >> 1, hy = PY >> 1, i, x, y, v, lv, rv, j;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     for (var n = 0; n < ACT.length; n++) { i = ACT[n]; y = (i / cols) | 0; x = i - y * cols; var odd = y & 1;
       rv = revealing ? t - REV[i] : 1e9; if (rv < 0) continue;
       j = (y * W2 + x * 2 + odd) * 4;
-      v = LUT[Math.round((.2126 * d[j] + .7152 * d[j + 1] + .0722 * d[j + 2]) + (.2126 * d[j + 4] + .7152 * d[j + 5] + .0722 * d[j + 6])) | 0] * FADE[i];
-      lv = Math.round(v * (N - 1));
-      if (rv < 360 && v > .03) lv = 1 + Math.floor(hash(x + tick * 3.1, y + tick * 7.7) * (N - 1) * FADE[i]);
+      v = LUT[Math.round((.2126 * d[j] + .7152 * d[j + 1] + .0722 * d[j + 2]) + (.2126 * d[j + 4] + .7152 * d[j + 5] + .0722 * d[j + 6])) | 0] ;
+      /* each dot eases toward its new size, and only steps when the change is real, so
+         compression noise and the hand-off between still and clip never make it flicker */
+      CUR[i] = snap ? v : CUR[i] + (v - CUR[i]) * k;
+      var want = CUR[i] * (N - 1);
+      if (snap || Math.abs(want - LV[i]) > .7) LV[i] = Math.round(want);
+      lv = LV[i];
+      if (rv < 360 && v > .03) lv = 1 + Math.floor(hash(x + tick * 3.1, y + tick * 7.7) * (N - 1));
       if (lv <= 0) continue;
       ctx.drawImage(atlas, lv * aw, 0, aw, ah, x * PX + hx + (odd ? hx : 0) - (aw >> 1), y * PY + hy - (ah >> 1), aw, ah); }
-    return revealing;
+    /* dots that sit on the headline turn cream */
+    tintA += (tintT - tintA) * .14; if (Math.abs(tintT - tintA) < .01) tintA = tintT;
+    if (mask && tintA > 0) { ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha = tintA; ctx.drawImage(mask, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    if (!revealing) snap = false;
+    return revealing || tintA !== tintT;
   }
-  function still(now) { raf = 0; if (paint(now, img)) raf = requestAnimationFrame(still); }
+  function rest() { return vid && !playing && vid.readyState >= 2 && !vid.seeking ? vid : img; }
+  function still(now) { raf = 0; var r = paint(now, rest()); if (r || now < settleUntil) raf = requestAnimationFrame(still); }
+  function settle(ms) { settleUntil = performance.now() + ms; if (!raf) raf = requestAnimationFrame(still); }
 
   /* the clip: a muted, inline video the page never shows; its frames go through the dots */
-  function visible() { return seen && !document.hidden && cv.parentNode.style.visibility !== 'hidden' && parseFloat(cv.parentNode.style.opacity || 1) > .05; }
+  function visible() { return active && seen && !document.hidden; }
   function makeClip() {
     if (vid || REDUCE || !clipSrc) return;
     vid = document.createElement('video');
@@ -392,6 +446,8 @@ function HeroDots(cv, stillSrc, clipSrc, avoid) {
     vid.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1';
     vid.src = clipSrc; document.body.appendChild(vid);
     vid.addEventListener('ended', function () { stopClip(); });
+    vid.addEventListener('seeked', function () { if (!playing) settle(700); });
+    vid.addEventListener('loadeddata', function () { if (!playing) settle(700); });
     vid.addEventListener('error', function () { clipOk = false; stopClip(); });
   }
   function onFrame() {
@@ -405,11 +461,11 @@ function HeroDots(cv, stillSrc, clipSrc, avoid) {
     try { vid.currentTime = 0; } catch (e) {}
     var p = vid.play();
     playing = true; onFrame();
-    if (p && p.catch) p.catch(function () { clipOk = false; playing = false; paint(performance.now(), img); });   /* low power mode and the like: stay still */
+    if (p && p.catch) p.catch(function () { clipOk = false; playing = false; settle(400); });   /* low power mode and the like: stay still */
   }
   function stopClip() {
     if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
-    var was = playing; playing = false; if (was && G) paint(performance.now(), img);
+    playing = false; settle(700);   /* ease from the last frame back to the first */
     schedule();
   }
   var timer = 0;
@@ -428,336 +484,170 @@ function HeroDots(cv, stillSrc, clipSrc, avoid) {
   img.src = stillSrc;
   var lw = 0, lh = 0;
   addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 80) return; lw = innerWidth; lh = innerHeight;
-    if (ready && want) { build(); speed = 0; paint(performance.now(), playing && vid ? vid : img); } });
+    if (ready && want) { build(); speed = 0; paint(performance.now(), playing && vid ? vid : rest()); } });
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) stopClip(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(cv);
   return { show: function (sp, dl) { want = true; speed = sp || 0; delay = dl || 0; lw = innerWidth; lh = innerHeight; go(); },
-           refit: function () { if (ready && want) { build(); paint(performance.now(), playing && vid ? vid : img); } },
-           play: function () { playClip(); } };
+           refit: function () { if (ready && want) { build(); paint(performance.now(), playing && vid ? vid : rest()); } },
+           play: function () { playClip(); },
+           geom: fit,
+           tint: function (a) { tintT = a; settle(60); },
+           setActive: function (v) { active = v; if (!v && playing) stopClip(); } };
 }
 </script>
-<script>window.VOIN = window.VOIN || {};VOIN.fxDelay=3600;
-window.VOIN = window.VOIN || {};
+<script>window.VOIN = window.VOIN || {}; VOIN.fxDelay = 3000; VOIN.glowRest = 0;
 VOIN.page = function () {
-  var V = VOIN, RD = V.reduce;
-  var liquid = Liquid(document.getElementById('liquid'), { scale: .6, speed: .3, offset: 14, still: RD });
-  (function () {   /* the intro keeps its names to itself */
-  var html = document.documentElement, media = document.querySelector('.hero-media'), dotsBox = document.querySelector('.hero-brand.hd');
-  var copyEl = document.querySelector('.hero-foot.hc'), lockEl = document.querySelector('.hlock'), lockRect = lockEl.querySelector('.hl-rect');
-  /* the words the dots keep clear of, measured from layout (not from where an animation has them) */
-    function box(el) { var l = 0, t = 0, e = el; while (e && e !== dotsBox.offsetParent) { l += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return { l: l, t: t, r: l + el.offsetWidth, b: t + el.offsetHeight }; }
-    var keepClear = [].slice.call(document.querySelectorAll('.hc-name span, .hc-job'));
-    var dots = HeroDots(dotsBox.querySelector('canvas'), 'hero-portrait.jpg', 'hero-loop.mp4', function (m) {
-      return keepClear.map(function (el) { var r = box(el); return { l: r.l - m, t: r.t - m, r: r.r - m, b: r.b - m }; }); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dots.refit(); });
-    V.heroDots = dots;
-
-  /* intro: the mark pops in on cream, a pill of sunset forms around it while the name slides
-     out, the pill grows into the page, and the name flies into the header as the portrait draws */
-  var TL = { pop: [150, 900], dot: [950, 1300], name: [1200, 1850], grow: [2300, 3350], draw: 2650, copy: 3250, hdr: 3050, end: 3450 };
-  function c01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function sg(t, r) { return c01((t - r[0]) / (r[1] - r[0])); }
-  function io3(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function io4(x) { return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; }
-  function back(x) { var c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
-  function L(a, b, t) { return a + (b - a) * t; }
-  function hero() { var W = innerWidth, H = innerHeight, m = parseFloat(getComputedStyle(html).getPropertyValue('--hm')) || 12, r = parseFloat(getComputedStyle(html).getPropertyValue('--hr')) || 34;
-    return { W: W, H: H, x: m, y: m, w: W - 2 * m, h: H - 2 * m, r: r }; }
-  function clip(r, W, H) { var c = 'inset(' + r.y.toFixed(1) + 'px ' + (W - r.x - r.w).toFixed(1) + 'px ' + (H - r.y - r.h).toFixed(1) + 'px ' + r.x.toFixed(1) + 'px round ' + r.r.toFixed(1) + 'px)';
-    media.style.clipPath = c; dotsBox.style.clipPath = c; }
-  var MARK_L = 2.8, MARK_R = 87.2, FULL_R = 644.2, MARK_H = 76, PILL = 64, PAD = 22, target = null;
-  function frameAt(t) {
-    var F = hero(), a = sg(t, TL.pop), b = sg(t, TL.dot), n = io3(sg(t, TL.name)), g = io4(sg(t, TL.grow));
-    var k = 34 / MARK_H * L(1.55, 1, io3(b)), pop = a < 1 ? Math.max(.0001, back(a)) : 1;
-    var right = L(MARK_R, FULL_R, n), cxv = (MARK_L + right) / 2;
-    lockRect.setAttribute('width', (Math.max(0, right - 96)).toFixed(2));
-    /* centred on the screen, popping about the mark's middle */
-    var ks = k * pop, x0 = F.W / 2 - cxv * ks, y0 = F.H / 2 - 41 * ks;
-    if (g > 0 && !target) { var tr = document.querySelector('.hdr .logo svg').getBoundingClientRect(); target = { x: tr.left, y: tr.top, k: tr.height / 82 }; }
-    var T2 = target || { x: x0, y: y0, k: ks };
-    lockEl.style.opacity = c01(a * 2.2).toFixed(3);
-    lockEl.style.transform = 'translate3d(' + L(x0, T2.x, g).toFixed(2) + 'px,' + L(y0, T2.y, g).toFixed(2) + 'px,0) scale(' + L(ks, T2.k, g).toFixed(5) + ')';
-    /* the card: a dot behind the mark, a pill around the name, then the page */
-    var ap = b > 0 ? back(b) : 0, pw = Math.max(PILL, (right - MARK_L) * k + PAD * 2) * ap, ph = PILL * ap;
-    var P = { x: F.W / 2 - pw / 2, y: F.H / 2 - ph / 2, w: pw, h: ph, r: ph / 2 };
-    clip({ x: L(P.x, F.x, g), y: L(P.y, F.y, g), w: L(P.w, F.w, g), h: L(P.h, F.h, g), r: L(P.r, F.r, g) }, F.W, F.H);
-  }
-  function settle(quick) {
-    media.style.clipPath = ''; dotsBox.style.clipPath = ''; lockEl.style.display = 'none';
-    html.classList.remove('is-intro'); copyEl.classList.add('on');
-  }
-  media.style.transition = 'none'; media.style.opacity = 1;
-  if (RD || V.again) {
-    copyEl.querySelectorAll('.rise').forEach(function (e) { e.style.transition = 'none'; });
-    settle(); dots.show(0);
-  } else if (V.entering) {
-    /* arriving from another page: the page is already here, only the portrait draws in */
-    settle(); dots.show(.55, 120);
-  } else {
-    html.classList.add('is-intro'); frameAt(0);
-    var t0 = performance.now(), drew = false, hdrOn = false;
-    (function step(now) {
-      var t = now - t0;
-      frameAt(Math.min(t, TL.grow[1]));
-      if (!drew && t >= TL.draw) { drew = true; dots.show(1); }
-      if (!hdrOn && t >= TL.hdr) { hdrOn = true; html.classList.remove('is-intro'); }
-      if (t >= TL.copy) copyEl.classList.add('on');
-      if (t < TL.end) requestAnimationFrame(step); else settle();
-    })(t0);
-    addEventListener('resize', function () { target = null; });
-  }
-  })();
-
-  var live = !RD && matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  if (!live) return;
-
-  /* ── the director ─────────────────────────────────────────────
-     One number, P, measured in steps. The liquid never moves; a cream
-     veil with holes in it does all the work: the stem of an I, then
-     the words, then six windows, then the ending. */
-  var LTS = {"d": {"bbox": {"x0": 88, "x1": 5078, "y0": -757, "y1": 12}, "stem": {"x0": 88, "x1": 168, "top": -745, "bottom": 0}, "cap": 745, "path": "M168 0L88 0L88-745L168-745L168 0ZM478 0L403 0L403-536L478-536L478-471Q499-502 532-522L532-522Q575-548 627-548L627-548Q689-548 739-513L739-513Q778-486 799-446L799-446Q820-490 859-516L859-516Q908-548 968-548L968-548Q1022-548 1067.5-522Q1113-496 1140.5-450.5Q1168-405 1168-348L1168-348L1168 0L1093 0L1093-319Q1093-368 1075.5-402Q1058-436 1028-454.5Q998-473 959-473L959-473Q921-473 890-454.5Q859-436 841-401.5Q823-367 823-319L823-319L823 0L748 0L748-319Q748-368 730.5-402Q713-436 683-454.5Q653-473 614-473Q575-473 544.5-454.5Q514-436 496-401.5Q478-367 478-319L478-319L478 0ZM1416 12L1416 12Q1365 12 1325-7.5Q1285-27 1262-61Q1239-95 1239-139L1239-139Q1239-181 1257-215.5Q1275-250 1313-274Q1351-298 1410-308L1410-308L1604-340L1604-368Q1604-416 1569-446Q1534-476 1478-476L1478-476Q1429-476 1392-451.5Q1355-427 1337-388L1337-388L1269-425Q1284-459 1316.5-487Q1349-515 1391-531.5Q1433-548 1478-548L1478-548Q1537-548 1582.5-525Q1628-502 1653.5-461.5Q1679-421 1679-368L1679-368L1679 0L1604 0L1604-77Q1591-58 1572-42L1572-42Q1542-17 1502.5-2.5Q1463 12 1416 12ZM1604-232L1604-272L1428-243Q1370-233 1344.5-206Q1319-179 1319-142L1319-142Q1319-106 1347.5-81Q1376-56 1421-56L1421-56Q1476-56 1517-79.5Q1558-103 1581-143Q1604-183 1604-232L1604-232ZM1858 0L1783 0L1783-757L1858-757L1858-264L2127-536L2224-536L2014-321L2243 0L2153 0L1960-266L1858-161L1858 0ZM2515 12L2515 12Q2440 12 2379.5-24.5Q2319-61 2284-125Q2249-189 2249-270Q2249-351 2283-413.5Q2317-476 2375.5-512Q2434-548 2507-548L2507-548Q2565-548 2610.5-526.5Q2656-505 2688-468.5Q2720-432 2737-386.5Q2754-341 2754-293L2754-293Q2754-283 2753-270.5Q2752-258 2750-245L2750-245L2328-245Q2329-196 2350-158L2350-158Q2375-110 2419.5-84Q2464-58 2515-58L2515-58Q2574-58 2614-86Q2654-114 2679-156L2679-156L2743-122Q2727-86 2694-55.5Q2661-25 2615.5-6.5Q2570 12 2515 12ZM2329-315L2329-315L2674-315Q2674-352 2659-384L2659-384Q2637-427 2597-452.5Q2557-478 2507-478Q2457-478 2414.5-452Q2372-426 2348-380L2348-380Q2333-351 2329-315ZM3142 12L3142 12Q3065 12 3007-27Q2949-66 2923-133L2923-133L2986-163Q3009-114 3050.5-85Q3092-56 3142-56L3142-56Q3190-56 3223-79.5Q3256-103 3256-141L3256-141Q3256-169 3240-185.5Q3224-202 3203-211Q3182-220 3166-224L3166-224L3089-246Q3015-267 2982-305Q2949-343 2949-393L2949-393Q2949-440 2973-475Q2997-510 3038-529Q3079-548 3129-548L3129-548Q3197-548 3252.5-512.5Q3308-477 3331-414L3331-414L3267-384Q3247-429 3209.5-454.5Q3172-480 3126-480L3126-480Q3081-480 3054-457Q3027-434 3027-399L3027-399Q3027-372 3041-356Q3055-340 3073.5-332Q3092-324 3106-320L3106-320L3195-294Q3260-275 3296.5-235Q3333-195 3333-141L3333-141Q3333-97 3308.5-62Q3284-27 3241-7.5Q3198 12 3142 12ZM3620 6L3620 6Q3548 6 3509-36Q3470-78 3470-156L3470-156L3470-461L3371-461L3371-536L3396-536Q3430-536 3450-558.5Q3470-581 3470-615L3470-615L3470-660L3545-660L3545-536L3663-536L3663-461L3545-461L3545-156Q3545-129 3553-108.5Q3561-88 3580.5-76Q3600-64 3633-64L3633-64Q3641-64 3652-65Q3663-66 3671-67L3671-67L3671 0Q3659 3 3644 4.5Q3629 6 3620 6ZM3943 12L3943 12Q3887 12 3841-14.5Q3795-41 3768.5-88.5Q3742-136 3742-198L3742-198L3742-536L3817-536L3817-207Q3817-164 3834.5-131.5Q3852-99 3883.5-81Q3915-63 3956-63Q3997-63 4029-81.5Q4061-100 4079-134.5Q4097-169 4097-217L4097-217L4097-536L4172-536L4172 0L4097 0L4097-66Q4079-37 4049-18L4049-18Q4003 12 3943 12ZM4406 0L4331 0L4331-461L4224-461L4224-536L4331-536L4331-584Q4331-640 4356-678.5Q4381-717 4422-737Q4463-757 4510-757L4510-757Q4520-757 4533-755.5Q4546-754 4554-752L4554-752L4554-684Q4547-686 4535-686.5Q4523-687 4518-687L4518-687Q4470-687 4438-664Q4406-641 4406-584L4406-584L4406-536L4714-536L4714-584Q4714-640 4739-678.5Q4764-717 4805-737Q4846-757 4893-757L4893-757Q4903-757 4916-755.5Q4929-754 4937-752L4937-752L4937-684Q4930-686 4918-686.5Q4906-687 4901-687L4901-687Q4853-687 4821-664Q4789-641 4789-584L4789-584L4789-536L4920-536L4920-461L4789-461L4789 0L4714 0L4714-461L4406-461L4406 0ZM5078 0L4998 0L4998-110L5078-110L5078 0Z"}, "m": {"bbox": {"x0": 44, "x1": 2754, "y0": -757, "y1": 872}, "stem": {"x0": 88, "x1": 168, "top": -745, "bottom": 0}, "cap": 745, "path": "M168 0L88 0L88-745L168-745L168 0ZM478 0L403 0L403-536L478-536L478-471Q499-502 532-522L532-522Q575-548 627-548L627-548Q689-548 739-513L739-513Q778-486 799-446L799-446Q820-490 859-516L859-516Q908-548 968-548L968-548Q1022-548 1067.5-522Q1113-496 1140.5-450.5Q1168-405 1168-348L1168-348L1168 0L1093 0L1093-319Q1093-368 1075.5-402Q1058-436 1028-454.5Q998-473 959-473L959-473Q921-473 890-454.5Q859-436 841-401.5Q823-367 823-319L823-319L823 0L748 0L748-319Q748-368 730.5-402Q713-436 683-454.5Q653-473 614-473Q575-473 544.5-454.5Q514-436 496-401.5Q478-367 478-319L478-319L478 0ZM1416 12L1416 12Q1365 12 1325-7.5Q1285-27 1262-61Q1239-95 1239-139L1239-139Q1239-181 1257-215.5Q1275-250 1313-274Q1351-298 1410-308L1410-308L1604-340L1604-368Q1604-416 1569-446Q1534-476 1478-476L1478-476Q1429-476 1392-451.5Q1355-427 1337-388L1337-388L1269-425Q1284-459 1316.5-487Q1349-515 1391-531.5Q1433-548 1478-548L1478-548Q1537-548 1582.5-525Q1628-502 1653.5-461.5Q1679-421 1679-368L1679-368L1679 0L1604 0L1604-77Q1591-58 1572-42L1572-42Q1542-17 1502.5-2.5Q1463 12 1416 12ZM1604-232L1604-272L1428-243Q1370-233 1344.5-206Q1319-179 1319-142L1319-142Q1319-106 1347.5-81Q1376-56 1421-56L1421-56Q1476-56 1517-79.5Q1558-103 1581-143Q1604-183 1604-232L1604-232ZM1858 0L1783 0L1783-757L1858-757L1858-264L2127-536L2224-536L2014-321L2243 0L2153 0L1960-266L1858-161L1858 0ZM2515 12L2515 12Q2440 12 2379.5-24.5Q2319-61 2284-125Q2249-189 2249-270Q2249-351 2283-413.5Q2317-476 2375.5-512Q2434-548 2507-548L2507-548Q2565-548 2610.5-526.5Q2656-505 2688-468.5Q2720-432 2737-386.5Q2754-341 2754-293L2754-293Q2754-283 2753-270.5Q2752-258 2750-245L2750-245L2328-245Q2329-196 2350-158L2350-158Q2375-110 2419.5-84Q2464-58 2515-58L2515-58Q2574-58 2614-86Q2654-114 2679-156L2679-156L2743-122Q2727-86 2694-55.5Q2661-25 2615.5-6.5Q2570 12 2515 12ZM2329-315L2329-315L2674-315Q2674-352 2659-384L2659-384Q2637-427 2597-452.5Q2557-478 2507-478Q2457-478 2414.5-452Q2372-426 2348-380L2348-380Q2333-351 2329-315ZM263 872L263 872Q186 872 128 833Q70 794 44 727L44 727L107 697Q130 746 171.5 775Q213 804 263 804L263 804Q311 804 344 780.5Q377 757 377 719L377 719Q377 691 361 674.5Q345 658 324 649Q303 640 287 636L287 636L210 614Q136 593 103 555Q70 517 70 467L70 467Q70 420 94 385Q118 350 159 331Q200 312 250 312L250 312Q318 312 373.5 347.5Q429 383 452 446L452 446L388 476Q368 431 330.5 405.5Q293 380 247 380L247 380Q202 380 175 403Q148 426 148 461L148 461Q148 488 162 504Q176 520 194.5 528Q213 536 227 540L227 540L316 566Q381 585 417.5 625Q454 665 454 719L454 719Q454 763 429.5 798Q405 833 362 852.5Q319 872 263 872ZM741 866L741 866Q669 866 630 824Q591 782 591 704L591 704L591 399L492 399L492 324L517 324Q551 324 571 301.5Q591 279 591 245L591 245L591 200L666 200L666 324L784 324L784 399L666 399L666 704Q666 731 674 751.5Q682 772 701.5 784Q721 796 754 796L754 796Q762 796 773 795Q784 794 792 793L792 793L792 860Q780 863 765 864.5Q750 866 741 866ZM1064 872L1064 872Q1008 872 962 845.5Q916 819 889.5 771.5Q863 724 863 662L863 662L863 324L938 324L938 653Q938 696 955.5 728.5Q973 761 1004.5 779Q1036 797 1077 797Q1118 797 1150 778.5Q1182 760 1200 725.5Q1218 691 1218 643L1218 643L1218 324L1293 324L1293 860L1218 860L1218 794Q1200 823 1170 842L1170 842Q1124 872 1064 872ZM1527 860L1452 860L1452 399L1345 399L1345 324L1452 324L1452 276Q1452 220 1477 181.5Q1502 143 1543 123Q1584 103 1631 103L1631 103Q1641 103 1654 104.5Q1667 106 1675 108L1675 108L1675 176Q1668 174 1656 173.5Q1644 173 1639 173L1639 173Q1591 173 1559 196Q1527 219 1527 276L1527 276L1527 324L1835 324L1835 276Q1835 220 1860 181.5Q1885 143 1926 123Q1967 103 2014 103L2014 103Q2024 103 2037 104.5Q2050 106 2058 108L2058 108L2058 176Q2051 174 2039 173.5Q2027 173 2022 173L2022 173Q1974 173 1942 196Q1910 219 1910 276L1910 276L1910 324L2041 324L2041 399L1910 399L1910 860L1835 860L1835 399L1527 399L1527 860ZM2199 860L2119 860L2119 750L2199 750L2199 860Z"}}, LT = LTS.d;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var stage = $('.stage'), pin = $('.stage-pin'), brand = $('.hero-brand'), foot = $('.hero-foot');
-  var veil = $('.veil'), vAll = $('.v-all'), vCream = $('.v-cream'), vMask = $('#veil-m'), vLet = $('.v-letters'), vEnd = $('.v-end');
-  var holes = $$('.v-wins rect');
-  var intro = $('.sc-intro'), hi = $('.i-hi', intro), restEl = $('.i-rest', intro);
-  var work = $('.sc-work'), wTitle = $('.sc-title', work), tiles = $$('.bt', work);
-  var probe = $('.vprobe');
-  var doS = $('.sc-do'), doTitle = $('.do-title'), doRows = $$('.do-row'), doWhat = $$('.do-what');
-  var cta = $('.sc-cta'), ctaKids = [].slice.call(cta.children), bar = $('.prog i');
-  var N = tiles.length;
-  var hov = tiles.map(function () { return 0; }), hovT = tiles.map(function () { return 0; });
-
-  /* timeline, in steps; one step is .8 of a screen of scroll */
-  var UNIT = .8, T = {}, at = 0;
-  function seg(name, len) { T[name] = [at, at + len]; at += len; }
-  seg('zoom', 1.6); seg('read', .8); seg('toWin', 1.1); seg('look', .7);
-  seg('out', .55); seg('do', 1.7); seg('finale', .9); seg('hold', .3);
-  var TOTAL = at;
-  stage.style.setProperty('--units', (TOTAL * UNIT + 1).toFixed(3));
-
+  var V = VOIN, RD = V.reduce, html = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
-  function S(P, name, a, b) { var s = T[name], l = s[1] - s[0]; a = a || 0; b = b == null ? 1 : b;
-    return clamp((P - (s[0] + a * l)) / ((b - a) * l), 0, 1); }
-  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function es(x) { return x * x * (3 - 2 * x); }
-  function eo(x) { return 1 - Math.pow(1 - x, 3); }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function rect(l, t, w, h, r) { return { l: l, t: t, w: w, h: h, r: r }; }
-  function steps(t, n) { t = clamp(t, 0, n - 1); var i = Math.floor(t), f = t - i;
-    if (i >= n - 1) return n - 1; f = clamp((f - .2) / .6, 0, 1); return i + f * f * (3 - 2 * f); }
-  function show(el, o) { el.style.opacity = o.toFixed(3); el.style.visibility = o > .005 ? 'visible' : 'hidden'; }
-  function setR(el, r) { el.setAttribute('x', r.l.toFixed(2)); el.setAttribute('y', r.t.toFixed(2));
-    el.setAttribute('width', Math.max(0, r.w).toFixed(2)); el.setAttribute('height', Math.max(0, r.h).toFixed(2));
-    el.setAttribute('rx', Math.max(0, Math.min(r.r, r.w / 2, r.h / 2)).toFixed(2)); }
 
-  /* bento: 4 x 3 on wide screens, 2 x 4 on narrow ones */
-  var SPEC_D = [[0,0,2,2],[2,0,1,2],[3,0,1,1],[3,1,1,2],[0,2,3,1]];
-  var SPEC_M = [[0,0,2,1],[0,1,1,2],[1,1,1,1],[1,2,1,1],[0,3,2,1]];
-  function layout(a, mob, gap, rad) {
-    var cols = mob ? 2 : 4, rows = mob ? 4 : 3, sp = mob ? SPEC_M : SPEC_D;
-    var cw = (a.w - gap * (cols - 1)) / cols, rh = (a.h - gap * (rows - 1)) / rows;
-    return sp.map(function (s) { return rect(a.l + s[0] * (cw + gap), a.t + s[1] * (rh + gap), s[2] * cw + (s[2] - 1) * gap, s[3] * rh + (s[3] - 1) * gap, rad); });
+  /* ── 1. hero ── */
+  var hero = $('.hero'), heroIn = $('.hero-in'), shade = $('.hero-shade'), hh = $('.hero-h'), lines = $$('.hl'), pair = $('.hl-pair'), bg = $('.hero-bg'), textRight = 0;
+  var liquid = Liquid(document.getElementById('liquid'), { scale: .6, speed: .3, offset: 14, still: RD });
+  bg.style.opacity = 1;
+  function isMob() { return innerWidth < 761 || innerWidth / innerHeight < .82; }
+  /* the headline is as big as the screen allows: the longest line runs edge to edge, or the three lines fill the height */
+  function layoutHero() {
+    var W = innerWidth, H = hero.clientHeight, mob = isMob(), LHT = .9;
+    hh.style.setProperty('--hs', '100px');
+    /* a phone gets three lines across the top; a wide screen gets four down the left, with the portrait beside them */
+    var rows = mob ? [lines[0], pair, lines[3]] : lines, maxW = 0; rows.forEach(function (l) { maxW = Math.max(maxW, l.getBoundingClientRect().width); });
+    var mx = mob ? 16 : clamp(W * .03, 24, 56), sat = parseFloat(getComputedStyle(html).getPropertyValue('--sat')) || 0;
+    var top = 64 + sat + (mob ? 16 : 10), bottom = mob ? 0 : 54;
+    var byW = (W * (mob ? 1 : .6) - (mob ? 2 : 1) * mx) / maxW * 100, byH = (H - top - bottom) / (rows.length * LHT), fs = mob ? byW : Math.min(byW, byH);
+    textRight = mx + maxW * fs / 100;
+    hh.style.setProperty('--hs', fs.toFixed(2) + 'px');
+    hh.style.setProperty('--hl', (mx - fs * .035).toFixed(1) + 'px'); hero.style.setProperty('--hl', mx + 'px');
+    var ht = mob ? top : top + (H - top - bottom - rows.length * LHT * fs) / 2;
+    hh.style.setProperty('--ht', ht.toFixed(1) + 'px'); hero.style.setProperty('--mt', (ht + rows.length * LHT * fs + 12).toFixed(1) + 'px');
+  }
+  /* the same letters, drawn once in cream at the exact spots the browser put them */
+  function textMask(cv, dpr) {
+    var m = document.createElement('canvas'); m.width = cv.width; m.height = cv.height;
+    var x = m.getContext('2d'), cr = cv.getBoundingClientRect(), rg = document.createRange();
+    x.scale(dpr, dpr); x.fillStyle = '#FBF6F0'; x.textBaseline = 'alphabetic';
+    lines.forEach(function (l) {
+      var cs = getComputedStyle(l), tn = l.firstChild; if (!tn || tn.nodeType !== 3) return;
+      var probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      l.appendChild(probe); var base = probe.getBoundingClientRect().top - cr.top; l.removeChild(probe);
+      x.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var s = tn.data;
+      for (var i = 0; i < s.length; i++) { if (s[i] === ' ') continue; rg.setStart(tn, i); rg.setEnd(tn, i + 1); x.fillText(s[i], rg.getBoundingClientRect().left - cr.left, base); }
+    });
+    return m;
+  }
+  layoutHero();
+  var lwW = innerWidth, lwH = innerHeight;
+  addEventListener('resize', function () { if (innerWidth === lwW && Math.abs(innerHeight - lwH) < 80) return; lwW = innerWidth; lwH = innerHeight; layoutHero(); });
+  var dots = HeroDots($('.hero-dots'), 'hero-still.jpg?v=4', 'hero-loop.mp4?v=4', { mask: textMask,
+    /* the head sits in the middle of the space the words leave */
+    headX: function (W) { return textRight + (W - textRight) * .5; } });
+  V.heroDots = dots;
+  function reveal(fast) {
+    hero.classList.add('on');
+    dots.show(fast ? .55 : 1, fast ? 80 : 0);
+    setTimeout(function () { dots.tint(1); }, fast ? 500 : 950);
+  }
+  if (RD || V.again) { hero.classList.add('on'); dots.show(0); dots.tint(1); html.classList.remove('is-intro'); }
+  else if (V.entering) setTimeout(function () { reveal(true); }, 520);
+  else if (V.veilIntro) V.veilIntro(function () { reveal(false); });
+  else reveal(false);
+
+  /* ── 2. mission ── */
+  var mis = $('.mis'), rollIn = $('.roll-in'), say = $('.mis-say'), words = [], rollN = rollIn ? rollIn.children.length : 0, rollAt = -1;
+  if (say) {
+    var txt = say.textContent.trim().split(/\s+/); say.setAttribute('aria-label', say.textContent.trim()); say.textContent = '';
+    txt.forEach(function (w, i) { var s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; say.appendChild(s); if (i < txt.length - 1) say.appendChild(document.createTextNode(' ')); words.push(s); });
   }
 
-  /* geometry, measured on resize */
-  var vw, vh, VH, gut, mob, k, x0, baseY, AX, AY, Z0, L = [], Rw, W = {};
-  var SAT = 0, SAB = 0;
-  function measure() {
-    var pcs = getComputedStyle(probe); SAT = parseFloat(pcs.paddingTop) || 0; SAB = parseFloat(pcs.paddingBottom) || 0;
-    vw = pin.clientWidth; VH = pin.clientHeight; vh = Math.min(VH, vhTo || innerHeight || VH); mob = vw < 761 || vw / vh < .82;
-    pin.style.setProperty('--bar', Math.max(0, VH - vh).toFixed(1) + 'px');
-    gut = clamp(vw * .044, 20, 72);
-    veil.setAttribute('viewBox', '0 0 ' + vw + ' ' + VH);
-    [vAll, vCream].forEach(function (r) { r.setAttribute('width', vw); r.setAttribute('height', VH); });
-    vMask.setAttribute('width', vw); vMask.setAttribute('height', VH);
+  /* ── 3. cards ── */
+  var cards = $$('.sv'), inners = cards.map(function (c) { return $('.sv-in', c); });
+  var lgMark = null, lgG = $('.lg-mark .mk');
+  if (lgG && V.Mark && window.VOIN_GEO) lgMark = V.Mark(lgG);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      var was = e.target.classList.contains('in'); e.target.classList.toggle('in', e.isIntersecting);
+      if (e.isIntersecting && !was && e.target.classList.contains('sv-logo') && lgMark) lgMark.play(.9);
+    }); }, { threshold: .3 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else cards.forEach(function (c) { c.classList.add('in'); });
+  var lgBox = $('.lg'); if (lgBox && lgMark) lgBox.addEventListener('pointerenter', function () { lgMark.play(.8); });
 
-    /* the words, fitted across the screen; k turns font units into pixels.
-       The whole intro (hello, letters, paragraph) is one block, centred and
-       shrunk if the screen is short, so nothing ever runs off the edge. */
-    var want = mob ? LTS.m : LTS.d; if (want !== LT) { LT = want; vLet.setAttribute('d', LT.path); }
-    var bw = LT.bbox.x1 - LT.bbox.x0, deep = LT.cap + LT.bbox.y1;
-    k = Math.min((vw - gut * 2) * .96 / bw, vh * .34 / LT.cap);
-    var hdrH = 76 + SAT, avail = vh - hdrH - (mob ? 34 : 28), g1 = mob ? 14 : 20, g2 = mob ? 18 : 24;
-    var hiH = hi.offsetHeight;
-    function restW() { var lx0 = (vw - bw * k) / 2; return mob ? bw * k : Math.min(bw * k, 520, vw * .4); }
-    intro.style.setProperty('--rest-w', restW().toFixed(1) + 'px');
-    var restH = restEl.offsetHeight;
-    var total = hiH + g1 + deep * k + g2 + restH;
-    if (total > avail) {
-      k = Math.max(8 / LT.cap, (avail - hiH - g1 - g2 - restH) / deep);
-      intro.style.setProperty('--rest-w', restW().toFixed(1) + 'px');
-      restH = restEl.offsetHeight; total = hiH + g1 + deep * k + g2 + restH;
+  /* ── one scroll reader for the page ── */
+  var raf = 0, heroOff = false;
+  function frame() {
+    raf = 0; var vh = innerHeight, y = scrollY;
+    /* the page rides up over the hero: it sinks back a little and dims */
+    var hp = clamp(y / vh, 0, 1), off = y > vh * 1.02;
+    if (off !== heroOff) { heroOff = off; hero.style.visibility = off ? 'hidden' : ''; off ? liquid && liquid.stop() : liquid && liquid.start(); dots.setActive(!off); }
+    if (!off && !RD) { heroIn.style.transform = 'translate3d(0,' + (-hp * vh * .06).toFixed(1) + 'px,0) scale(' + (1 - hp * .05).toFixed(4) + ')'; shade.style.opacity = (hp * .42).toFixed(3); }
+    var glow = y < vh * .9 ? 0 : .62; if (glow !== V.glowRest) { V.glowRest = glow; if (V.glowTo) V.glowTo(glow); }
+    if (RD) return;
+    /* I make: stuff, websites, brands, logos, stuff */
+    if (mis && rollIn) {
+      var r = mis.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+      var idx = p < .14 ? 0 : Math.min(rollN - 1, 1 + Math.floor((p - .14) / .86 * (rollN - 1) * .999));
+      if (idx !== rollAt) { rollAt = idx; rollIn.style.transform = 'translate3d(0,' + (-idx * 1.3).toFixed(2) + 'em,0)'; }
+      var q = clamp((p - .03) / .8, 0, 1) * (words.length + 3);
+      for (var i = 0; i < words.length; i++) words[i].style.setProperty('--o', (.16 + .84 * clamp(q - i, 0, 1)).toFixed(3));
     }
-    var topY = hdrH + Math.max(0, (avail - total) / 2) + (mob ? 6 : 10);
-    var capTop = topY + hiH + g1;
-    baseY = capTop + LT.cap * k;
-    x0 = (vw - bw * k) / 2 - LT.bbox.x0 * k;
-    /* the anchor is the middle of the I's stem, so the zoom starts inside it */
-    var sx = (LT.stem.x0 + LT.stem.x1) / 2, sy = (LT.stem.top + LT.stem.bottom) / 2;
-    AX = x0 + sx * k; AY = baseY + sy * k;
-    var stemW = (LT.stem.x1 - LT.stem.x0) * k, stemH = (LT.stem.bottom - LT.stem.top) * k;
-    Z0 = Math.max(vw * 1.25 / stemW, VH * 1.25 / stemH);
-
-    var lx = x0 + LT.bbox.x0 * k, rx = x0 + LT.bbox.x1 * k, rw = restW();
-    intro.style.setProperty('--hi-x', lx.toFixed(1) + 'px');
-    intro.style.setProperty('--hi-y', topY.toFixed(1) + 'px');
-    intro.style.setProperty('--rest-x', (mob ? lx : rx - rw).toFixed(1) + 'px');
-    intro.style.setProperty('--rest-y', (baseY + LT.bbox.y1 * k + g2).toFixed(1) + 'px');
-
-    /* the bento, under its title */
-    var pr = pin.getBoundingClientRect(), tb = wTitle.getBoundingClientRect().bottom - pr.top, top = tb + (mob ? 18 : 24);
-    L = layout(rect(gut, top, vw - gut * 2, vh - top - SAB - (mob ? vh * .045 : gut * .6), mob ? 20 : 24), mob, mob ? 10 : 14, mob ? 20 : 24);
-    tiles.forEach(function (t, i) { var r = L[i];
-      t.style.transform = 'translate3d(' + r.l.toFixed(1) + 'px,' + r.t.toFixed(1) + 'px,0)';
-      t.style.width = r.w.toFixed(1) + 'px'; t.style.height = r.h.toFixed(1) + 'px'; t.style.borderRadius = r.r + 'px'; });
-
-    var d = Math.min(vw, vh) * .32; W.dot = rect((vw - d) / 2, (vh - d) / 2, d, d, d / 2);
-    var mm = mob ? 8 : 12; W.end = rect(mm, mm, vw - mm * 2, VH - mm * 2, mob ? 26 : 34);
-    
-  }
-
-  var liqOn = true, introOn = false, lastWheel = -2, busy = false;
-  function render(P) {
-    busy = false;
-    /* ── the veil: the zoom out of the I, in log space so it feels like constant speed ── */
-    var z = es(S(P, 'zoom', .14, 1)), zs = Math.exp(Math.log(Z0) * (1 - z));
-    var cl = S(P, 'toWin', 0, .42), close = es(cl), drift = 1 - .06 * close;
-    var cx = lerp(vw / 2, AX, z), cy = lerp(vh / 2, AY, z);
-    vLet.setAttribute('transform',
-      'translate(' + cx.toFixed(3) + ' ' + cy.toFixed(3) + ') scale(' + (zs * drift).toFixed(6) + ') translate(' + (-AX).toFixed(3) + ' ' + (-AY).toFixed(3) + ')' +
-      ' translate(' + x0.toFixed(3) + ' ' + baseY.toFixed(3) + ') scale(' + k.toFixed(6) + ')');
-    vLet.setAttribute('fill-opacity', (1 - close).toFixed(3));
-    vLet.style.visibility = close >= 1 ? 'hidden' : 'visible';
-
-    /* the brand leaves before the first edge of cream appears */
-    var bo = S(P, 'zoom', 0, .16);
-    brand.style.opacity = (1 - bo).toFixed(3);
-    brand.style.transform = 'scale(' + (1 + bo * .18).toFixed(4) + ')';
-    brand.style.filter = bo > 0 ? 'blur(' + (bo * 10).toFixed(1) + 'px)' : 'none';
-    brand.style.visibility = bo >= 1 ? 'hidden' : 'visible';
-    var fo = S(P, 'zoom', 0, .12);
-    foot.style.opacity = (1 - fo).toFixed(3); foot.style.transform = 'translate3d(0,' + (-30 * fo).toFixed(1) + 'px,0)';
-    foot.style.visibility = fo >= 1 ? 'hidden' : 'visible';
-
-    /* the words around the letters settle on their own clock */
-    var want = P > T.zoom[1] - .18 && P < T.toWin[0] + .2;
-    if (want !== introOn) { introOn = want; intro.classList.toggle('on', want); }
-    intro.style.visibility = (P > T.zoom[1] - .3 && P < T.toWin[0] + .55) ? 'visible' : 'hidden';
-
-    /* ── windows open onto the same liquid, from the middle out, then close again ── */
-    var op = S(P, 'toWin', .12, .95), sh = S(P, 'out', 0, .6);
-    var anyOpen = close < 1;
-    for (var i = 0; i < N; i++) {
-      var ord = [0, 1, 3, 2, 4][i];
-      var ok = es(clamp((op - ord * .06) / .62, 0, 1)) * (1 - es(clamp((sh - ord * .05) / .7, 0, 1)));
-      hov[i] += (hovT[i] - hov[i]) * .16; if (Math.abs(hovT[i] - hov[i]) > .002) busy = true;
-      var r = L[i], g = hov[i] * 6 * ok;
-      var w = r.w * (.2 + .8 * ok) * (ok > 0 ? 1 : 0) + g * 2, h = r.h * (.2 + .8 * ok) * (ok > 0 ? 1 : 0) + g * 2;
-      var rr = rect(r.l + (r.w - w) / 2, r.t + (r.h - h) / 2, w, h, r.r * (.6 + .4 * ok) + g);
-      if (ok <= 0) rr.w = rr.h = 0;
-      setR(holes[i], rr);
-      holes[i].setAttribute('fill-opacity', clamp(ok * 3, 0, 1).toFixed(3));
-      if (ok > 0) anyOpen = true;
-      var oc = clamp((ok - .5) / .5, 0, 1);
-      tiles[i].style.setProperty('--ok', oc.toFixed(3));
-      tiles[i].style.visibility = ok > .02 ? 'visible' : 'hidden';
-      tiles[i].style.pointerEvents = ok > .8 ? 'auto' : 'none';
+    /* each card steps back as the next one lands on it */
+    for (var k = 0; k < cards.length - 1; k++) {
+      var a = cards[k].getBoundingClientRect(), b = cards[k + 1].getBoundingClientRect();
+      var c = clamp(1 - (b.top - a.top - 14) / Math.max(1, a.height), 0, 1);
+      inners[k].style.transform = c > 0 ? 'scale(' + (1 - c * .05).toFixed(4) + ')' : '';
     }
-    show(work, op > 0 && sh < 1 ? 1 : 0);
-    var wt = S(P, 'toWin', .5, 1) * (1 - S(P, 'out', 0, .35));
-    wTitle.style.opacity = wt.toFixed(3); wTitle.style.visibility = wt > .005 ? 'visible' : 'hidden';
-    wTitle.style.transform = 'translate3d(0,' + ((1 - eo(S(P, 'toWin', .5, 1))) * 20 - 20 * eo(S(P, 'out', 0, .35))).toFixed(1) + 'px,0)';
-
-    /* ── what I do: the windows have closed; three words on cream, lit one at a time ── */
-    var din = S(P, 'out', .5, 1), dq = S(P, 'do', 0, 1), dgo = S(P, 'finale', 0, .22), dv = (din > 0 ? 1 : 0) * (1 - dgo);
-    show(doS, dv);
-    if (dv > 0) {
-      var pos = steps(dq * 2, 3);
-      doTitle.style.opacity = eo(din).toFixed(3); doTitle.style.transform = 'translate3d(0,' + ((1 - eo(din)) * 20).toFixed(1) + 'px,0)';
-      for (var di = 0; di < doRows.length; di++) {
-        var rise = eo(clamp(din * 1.5 - di * .25, 0, 1)), lit = es(clamp(1 - Math.abs(di - pos), 0, 1));
-        doRows[di].style.opacity = (rise * (.17 + .83 * lit)).toFixed(3);
-        doRows[di].style.transform = 'translate3d(0,' + ((1 - rise) * 46).toFixed(1) + 'px,0)';
-        doWhat[di].style.opacity = lit.toFixed(3);
-      }
-    }
-
-    /* ── the ending: one more hole in the veil, growing from a dot to the whole screen ── */
-    var g2 = S(P, 'finale', 0, .6), e2 = ease(g2);
-    if (g2 > 0) { var er = { l: lerp(W.dot.l, W.end.l, e2), t: lerp(W.dot.t, W.end.t, e2), w: lerp(W.dot.w, W.end.w, e2), h: lerp(W.dot.h, W.end.h, e2), r: lerp(W.dot.r, W.end.r, e2) };
-      setR(vEnd, er); vEnd.setAttribute('fill-opacity', clamp(g2 * 8, 0, 1).toFixed(3)); anyOpen = true; }
-    else setR(vEnd, rect(0, 0, 0, 0, 0));
-    var ci = S(P, 'finale', .25, .75);
-    show(cta, ci);
-    ctaKids.forEach(function (c, k2) { var e = eo(clamp(ci * 1.3 - k2 * .3, 0, 1)); c.style.transform = 'translate3d(0,' + ((1 - e) * 50).toFixed(1) + 'px,0)'; c.style.filter = e < 1 ? 'blur(' + ((1 - e) * 8).toFixed(1) + 'px)' : 'none'; });
-
-    /* nothing to see through: let the liquid rest */
-    if (!anyOpen && liqOn) { liquid.stop(); liqOn = false; } else if (anyOpen && !liqOn) { liquid.start(); liqOn = true; }
-    bar.style.transform = 'scaleX(' + (P / TOTAL).toFixed(4) + ')';
   }
-
-  /* windows grow a little under the pointer */
-  tiles.forEach(function (t, i) {
-    t.addEventListener('mouseenter', function () { hovT[i] = 1; kick(); });
-    t.addEventListener('mouseleave', function () { hovT[i] = 0; kick(); });
-  });
-
-  /* scroll to a point on the timeline: lets clicks and focus move the stage */
-  function scrollToP(P) {
-    var y = stage.getBoundingClientRect().top + scrollY + P / TOTAL * (stage.offsetHeight - innerHeight);
-    if (V.lenis) V.lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-  }
-  
-  tiles.forEach(function (t) { t.addEventListener('focus', function () { if (curP < T.toWin[1] - .1 || curP > T.out[0] + .1) scrollToP(T.look[0] + .2); }); });
-
-  /* one loop: scroll sets the target, the stage eases toward it */
-  var curP = 0, tgtP = 0, raf = 0;
-  function target() {
-    if (V.lockP != null) { tgtP = V.lockP; return; }   /* typing in the playground holds the stage still */
-    var b = stage.getBoundingClientRect(), span = stage.offsetHeight - innerHeight;
-    tgtP = clamp(-b.top / span, 0, 1) * TOTAL;
-  }
-  function tick() {
-    target();
-    curP += (tgtP - curP) * .12;
-    if (Math.abs(tgtP - curP) < .0003) curP = tgtP;
-    render(curP);
-    raf = (curP !== tgtP || busy) ? requestAnimationFrame(tick) : 0;
-  }
-  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
   if (V.lenis) V.lenis.on('scroll', kick);
-  window.addEventListener('scroll', kick, { passive: true });
-  var lw = innerWidth, lh = innerHeight;
-  /* re-measure whenever the stage box really changes size (some phone browsers, Chrome on iPhone
-     among them, resize it as their toolbars slide); a toolbar that only overlays changes nothing */
-  var twR = 0, vhTo = 0;
-  function onSize() {
-    var w = pin.clientWidth, Hh = pin.clientHeight, v = Math.min(Hh, innerHeight);
-    if (w === vw && Hh === VH && Math.abs(v - vh) < 1) return;
-    /* a toolbar sliding in or out: the layout glides to the new height instead of jumping */
-    if (w === vw && Hh === VH && !vhTo) { var a = vh, t0 = performance.now(); cancelAnimationFrame(twR);
-      (function f(now) { var t = Math.min(1, (now - t0) / 320), e = 1 - Math.pow(1 - t, 3); vhTo = a + (Math.min(pin.clientHeight, innerHeight) - a) * e; measure(); render(curP);
-        if (t < 1) twR = requestAnimationFrame(f); else { vhTo = 0; measure(); render(curP); } })(t0); return; }
-    if (vhTo) return;
-    measure(); render(curP);
-  }
-  if (window.visualViewport) visualViewport.addEventListener('resize', onSize);
-  window.addEventListener('resize', onSize);
-  if ('ResizeObserver' in window) new ResizeObserver(onSize).observe(pin);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); render(curP); });
-  measure(); target(); curP = tgtP; render(curP);
-  V.stage = { T: T, TOTAL: TOTAL, scrollToP: scrollToP };
-  /* resting points: the hero, the words, the bento, each notification, the ending */
-  var dl = T['do'][1] - T['do'][0];
-  var pts = [0, T.read[0] + .4, T.look[0] + .35, T['do'][0] + dl * .04, T['do'][0] + dl * .5, T['do'][0] + dl * .96, T.finale[1]];
-  V.magnet({ pts: pts, total: TOTAL, P: function () { target(); return tgtP; },
-    y: function (P) { return stage.getBoundingClientRect().top + scrollY + P / TOTAL * (stage.offsetHeight - innerHeight); } });
-};
+  frame();
 
+  /* ── the sheet: a card grows into the full story ── */
+  var sheet = $('.sheet'), sScrim = $('.sheet-scrim'), sX = $('.sheet-x'), sScroll = $('.sheet-scroll'), sFrom = null, sOpen = false, sTimer = 0;
+  function target() { var W = innerWidth, H = innerHeight, m = W < 700 ? 8 : 24, w = Math.min(W - 2 * m, 1080), h = Math.min(H - 2 * m, 900); return { l: (W - w) / 2, t: (H - h) / 2, w: w, h: h }; }
+  function setRect(r) { sheet.style.left = r.l + 'px'; sheet.style.top = r.t + 'px'; sheet.style.width = r.w + 'px'; sheet.style.height = r.h + 'px'; }
+  function rectOf(el) { var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height }; }
+  function openSheet(card, key, opener) {
+    if (sOpen) return; sOpen = true; sFrom = { card: card, opener: opener }; clearTimeout(sTimer);
+    $$('.sheet-c', sheet).forEach(function (c) { c.hidden = c.getAttribute('data-k') !== key; });
+    sheet.className = 'sheet t-' + key; sheet.setAttribute('aria-labelledby', 'sh-' + key); sScroll.scrollTop = 0;
+    var inner = $('.sv-in', card);
+    sheet.style.transition = 'none'; setRect(rectOf(inner)); sheet.style.visibility = 'visible'; sheet.hidden = false;
+    inner.style.visibility = 'hidden';
+    sheet.offsetWidth; sheet.style.transition = RD ? 'none' : '';
+    setRect(target()); sheet.classList.add('on'); sScrim.classList.add('on');
+    if (V.lenis) V.lenis.stop();
+    setTimeout(function () { sX.focus({ preventScroll: true }); }, RD ? 0 : 420);
+  }
+  function closeSheet() {
+    if (!sOpen) return; sOpen = false;
+    var inner = $('.sv-in', sFrom.card);
+    sheet.classList.remove('on'); sScrim.classList.remove('on');
+    inner.style.visibility = ''; var r = rectOf(inner); inner.style.visibility = 'hidden';
+    setRect(r);
+    sTimer = setTimeout(function () { sheet.style.visibility = 'hidden'; sheet.hidden = true; inner.style.visibility = ''; if (sFrom.opener) sFrom.opener.focus({ preventScroll: true }); }, RD ? 0 : 700);
+    if (V.lenis) V.lenis.start();
+  }
+  cards.forEach(function (card) {
+    var btn = $('.sv-more', card), key = btn.getAttribute('data-sheet');
+    $('.sv-in', card).addEventListener('click', function (e) { if (e.target.closest('a')) return; openSheet(card, key, btn); });
+  });
+  sX.addEventListener('click', closeSheet); sScrim.addEventListener('click', closeSheet);
+  ['wheel', 'touchmove'].forEach(function (ev) { sScrim.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
+  document.addEventListener('keydown', function (e) {
+    if (!sOpen) return;
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key === 'Tab') {   /* keep the keyboard inside the sheet while it is open */
+      var f = $$('a[href], button', sheet).filter(function (el) { return el.offsetParent !== null; }); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  addEventListener('resize', function () { if (sOpen) { sheet.style.transition = 'none'; setRect(target()); sheet.offsetWidth; sheet.style.transition = ''; } });
+  addEventListener('pageshow', function (e) { if (e.persisted && sOpen) { sOpen = false; sheet.classList.remove('on'); sScrim.classList.remove('on'); sheet.style.visibility = 'hidden'; sheet.hidden = true; $$('.sv-in').forEach(function (i) { i.style.visibility = ''; }); if (V.lenis) V.lenis.start(); } });
+};
 </script>
-<script src="lenis.min.js"></script>
-<script src="site.js?v=3"></script>
 </body>
 </html>
