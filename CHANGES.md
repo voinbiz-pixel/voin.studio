@@ -3,7 +3,11 @@
 ## New in v4
 - New home hero. The Voin mark pops in, becomes a pill with the name, and the pill grows into a full-screen rounded card over the moving sunset gradient. The name flies into the header logo, and your portrait draws itself in ink dots on a honeycomb grid.
 - New file: hero-portrait.jpg (the processed black and white portrait the dots are drawn from). To change the portrait, replace this file with another photo on a plain light background.
-- Only index.html and hero-portrait.jpg changed since v3. site.css and site.js are the same, so the ?v=3 cache numbers stay.
+- Hero layout: your name large on the left, the portrait large in the center, the job line on the right. On phones the name and job sit on top with the portrait below.
+- Title next to the name: Creative Director.
+- The portrait draws in from the face and holds still. About 4 seconds later, and then every 8 to 13 seconds, the 6 second clip plays once through the dots (a blink, a breath, a glance to camera and back) and settles on the frame it started from. It only plays while the hero is on screen and the tab is visible, never for visitors who turn off motion, and if a phone blocks autoplay (low power mode) the portrait just stays still.
+- New file: hero-loop.mp4 (174 KB, black and white, cropped to you, no sound). hero-portrait.jpg is now the clip's first frame, so the still and the clip match exactly.
+- Changed since v3: index.html, hero-portrait.jpg, and the new hero-loop.mp4. site.css and site.js are the same, so the ?v=3 cache numbers stay.
 
 # v3 notes
 
